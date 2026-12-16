@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KN KITS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:#090b10;color:#fff;padding-bottom:3rem}
+header{text-align:center;padding:2rem 1rem;border-bottom:1px solid #1e293b}
+header h1{font-size:2rem;font-weight:900}
+header span{color:#3b82f6}
+header p{color:#94a3b8;margin:.4rem 0 1rem;font-size:.9rem}
+.vip{display:inline-block;background:#10b98120;border:1px solid #10b981;color:#10b981;padding:.5rem 1rem;border-radius:20px;text-decoration:none;font-weight:700;font-size:.85rem}
+.box{max-width:1050px;margin:0 auto;padding:1.5rem 1rem}
+input{width:100%;padding:.8rem 1rem;border-radius:8px;border:1px solid #1e293b;background:#121620;color:#fff;margin-bottom:1rem;font-size:1rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.tab{background:#121620;color:#94a3b8;border:1px solid #1e293b;padding:.45rem 1rem;border-radius:20px;cursor:pointer;font-weight:600}
+.tab.on,.tab:hover{background:#3b82f6;color:#fff;border-color:#3b82f6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem}
+.card{background:#121620;border:1px solid #1e293b;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.top{height:130px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:900;letter-spacing:2px}
+.info{padding:1rem;display:flex;flex-direction:column;flex:1}
+.cat{font-size:.7rem;color:#3b82f6;font-weight:800;text-transform:uppercase}
+.info h3{margin:.3rem 0 1rem;font-size:1.05rem}
+.btns{display:flex;gap:.5rem;margin-top:auto}
+button.cp{flex:1;background:#1e293b;color:#fff;border:1px solid #334155;padding:.6rem;border-radius:6px;font-weight:700;cursor:pointer}
+button.cp:hover{background:#3b82f6}
+button.ok{background:#10b981!important;color:#000!important;border-color:#10b981!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>KN <span>KITS</span></h1>
+  <p>Uniformes e skins skiller para TCS, MPS e TPS</p>
+  <a href="https://discord.com" target="_blank" class="vip">Encomendar Kit Exclusivo (Discord)</a>
+</header>
+<div class="box">
+  <input type="text" id="busca" placeholder="Buscar time ou estilo...">
+  <div class="tabs">
+    <button class="tab on" onclick="filtrar('todos',this)">Todos</button>
+    <button class="tab" onclick="filtrar('brasileirao',this)">Brasileirão</button>
+    <button class="tab" onclick="filtrar('europeus',this)">Europeus</button>
+    <button class="tab" onclick="filtrar('selecoes',this)">Seleções</button>
+    <button class="tab" onclick="filtrar('skiller',this)">Skiller</button>
+  </div>
+  <div class="grid" id="lista"></div>
+</div>
+<script>
+const kits = [
+  {nome:"Real Madrid Home 26/27",cat:"europeus",sigla:"RMA",cor:"#334155",camisa:"1234567890",calcao:"0987654321"},
+  {nome:"Flamengo Titular 2026",cat:"brasileirao",sigla:"FLA",cor:"#991b1b",camisa:"1122334455",calcao:"5544332211"},
+  {nome:"Brasil Retrô 2002",cat:"selecoes",sigla:"BRA",cor:"#15803d",camisa:"6677889900",calcao:"0099887766"},
+  {nome:"Conjunto Skiller All Black",cat:"skiller",sigla:"SKL",cor:"#27272a",camisa:"4455667788",calcao:"8877665544"}
+];
+
+let catAtual = 'todos';
+const lista = document.getElementById('lista');
+const busca = document.getElementById('busca');
+
+function copiar(txt, btn, orig) {
+  navigator.clipboard.writeText(txt);
+  btn.textContent = "Copiado!";
+  btn.classList.add('ok');
+  setTimeout(() => { btn.textContent = orig; btn.classList.remove('ok'); }, 1500);
+}
+
+function render() {
+  const q = busca.value.toLowerCase();
+  lista.innerHTML = '';
+  kits.filter(k => (catAtual==='todos'||k.cat===catAtual) && k.nome.toLowerCase().includes(q)).forEach(k => {
+    const d = document.createElement('div');
+    d.className = 'card';
+    d.innerHTML = `<div class="top" style="background:${k.cor}">${k.sigla}</div><div class="info"><span class="cat">${k.cat}</span><h3>${k.nome}</h3><div class="btns"></div></div>`;
+    const b1 = document.createElement('button'); b1.className='cp'; b1.textContent='Camisa'; b1.onclick=()=>copiar(k.camisa,b1,'Camisa');
+    const b2 = document.createElement('button'); b2.className='cp'; b2.textContent='Calção'; b2.onclick=()=>copiar(k.calcao,b2,'Calção');
+    d.querySelector('.btns').append(b1, b2);
+    lista.appendChild(d);
+  });
+}
+
+function filtrar(c, el) {
+  catAtual = c;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  el.classList.add('on');
+  render();
+}
+
+busca.oninput = render;
+render();
+</script>
+</body>
+</html>
