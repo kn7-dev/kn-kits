@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KN KITS</title>
+<title>KN7 KITS</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#090b10;color:#fff;padding-bottom:3rem}
@@ -11,7 +11,8 @@ header{text-align:center;padding:2rem 1rem;border-bottom:1px solid #1e293b}
 header h1{font-size:2rem;font-weight:900}
 header span{color:#3b82f6}
 header p{color:#94a3b8;margin:.4rem 0 1rem;font-size:.9rem}
-.vip{display:inline-block;background:#10b98120;border:1px solid #10b981;color:#10b981;padding:.5rem 1rem;border-radius:20px;text-decoration:none;font-weight:700;font-size:.85rem}
+.vip{display:inline-block;background:#10b98120;border:1px solid #10b981;color:#10b981;padding:.55rem 1.2rem;border-radius:20px;text-decoration:none;font-weight:700;font-size:.85rem;transition:background .2s}
+.vip:hover{background:#10b98135}
 .box{max-width:1050px;margin:0 auto;padding:1.5rem 1rem}
 input{width:100%;padding:.8rem 1rem;border-radius:8px;border:1px solid #1e293b;background:#121620;color:#fff;margin-bottom:1rem;font-size:1rem}
 .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
@@ -19,10 +20,10 @@ input{width:100%;padding:.8rem 1rem;border-radius:8px;border:1px solid #1e293b;b
 .tab.on,.tab:hover{background:#3b82f6;color:#fff;border-color:#3b82f6}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem}
 .card{background:#121620;border:1px solid #1e293b;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.top{height:130px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:900;letter-spacing:2px}
+.top{height:120px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:900;letter-spacing:2px;text-shadow:0 2px 6px rgba(0,0,0,.5)}
 .info{padding:1rem;display:flex;flex-direction:column;flex:1}
 .cat{font-size:.7rem;color:#3b82f6;font-weight:800;text-transform:uppercase}
-.info h3{margin:.3rem 0 1rem;font-size:1.05rem}
+.info h3{margin:.3rem 0 1rem;font-size:1rem}
 .btns{display:flex;gap:.5rem;margin-top:auto}
 button.cp{flex:1;background:#1e293b;color:#fff;border:1px solid #334155;padding:.6rem;border-radius:6px;font-weight:700;cursor:pointer}
 button.cp:hover{background:#3b82f6}
@@ -31,26 +32,73 @@ button.ok{background:#10b981!important;color:#000!important;border-color:#10b981
 </head>
 <body>
 <header>
-  <h1>KN <span>KITS</span></h1>
+  <h1>KN7 <span>KITS</span></h1>
   <p>Uniformes e skins skiller para TCS, MPS e TPS</p>
-  <a href="https://discord.com" target="_blank" class="vip">Encomendar Kit Exclusivo (Discord)</a>
+  <a href="https://discord.gg/88NvzRFs8" target="_blank" rel="noopener noreferrer" class="vip">Encomendar Kit Exclusivo (Discord)</a>
 </header>
 <div class="box">
-  <input type="text" id="busca" placeholder="Buscar time ou estilo...">
+  <input type="text" id="busca" placeholder="Buscar time, seleção ou estilo...">
   <div class="tabs">
     <button class="tab on" onclick="filtrar('todos',this)">Todos</button>
-    <button class="tab" onclick="filtrar('brasileirao',this)">Brasileirão</button>
-    <button class="tab" onclick="filtrar('europeus',this)">Europeus</button>
-    <button class="tab" onclick="filtrar('selecoes',this)">Seleções</button>
+    <button class="tab" onclick="filtrar('brasileirao',this)">Brasileirão (20 Times)</button>
+    <button class="tab" onclick="filtrar('copa',this)">Copa do Mundo</button>
+    <button class="tab" onclick="filtrar('eurocopa',this)">Eurocopa</button>
+    <button class="tab" onclick="filtrar('europeus',this)">Clubes Europeus</button>
     <button class="tab" onclick="filtrar('skiller',this)">Skiller</button>
   </div>
   <div class="grid" id="lista"></div>
 </div>
 <script>
 const kits = [
+  // --- BRASILEIRÃO SÉRIE A (TODOS OS 20 TIMES) ---
+  {nome:"Palmeiras (Titular)",cat:"brasileirao",sigla:"PAL",cor:"#15803d",camisa:"COLE_ID_PAL_1",calcao:"COLE_ID_PAL_1C"},
+  {nome:"Palmeiras (Reserva)",cat:"brasileirao",sigla:"PAL II",cor:"#065f46",camisa:"COLE_ID_PAL_2",calcao:"COLE_ID_PAL_2C"},
+  {nome:"Flamengo (Titular)",cat:"brasileirao",sigla:"FLA",cor:"#991b1b",camisa:"COLE_ID_FLA_1",calcao:"COLE_ID_FLA_1C"},
+  {nome:"Corinthians (Titular)",cat:"brasileirao",sigla:"COR",cor:"#18181b",camisa:"COLE_ID_COR_1",calcao:"COLE_ID_COR_1C"},
+  {nome:"São Paulo (Titular)",cat:"brasileirao",sigla:"SAO",cor:"#b91c1c",camisa:"COLE_ID_SAO_1",calcao:"COLE_ID_SAO_1C"},
+  {nome:"Santos (Titular)",cat:"brasileirao",sigla:"SAN",cor:"#334155",camisa:"COLE_ID_SAN_1",calcao:"COLE_ID_SAN_1C"},
+  {nome:"Vasco da Gama (Titular)",cat:"brasileirao",sigla:"VAS",cor:"#27272a",camisa:"COLE_ID_VAS_1",calcao:"COLE_ID_VAS_1C"},
+  {nome:"Fluminense (Titular)",cat:"brasileirao",sigla:"FLU",cor:"#7f1d1d",camisa:"COLE_ID_FLU_1",calcao:"COLE_ID_FLU_1C"},
+  {nome:"Botafogo (Titular)",cat:"brasileirao",sigla:"BOT",cor:"#1f2937",camisa:"COLE_ID_BOT_1",calcao:"COLE_ID_BOT_1C"},
+  {nome:"Cruzeiro (Titular)",cat:"brasileirao",sigla:"CRU",cor:"#1d4ed8",camisa:"COLE_ID_CRU_1",calcao:"COLE_ID_CRU_1C"},
+  {nome:"Atlético-MG (Titular)",cat:"brasileirao",sigla:"CAM",cor:"#18181b",camisa:"COLE_ID_CAM_1",calcao:"COLE_ID_CAM_1C"},
+  {nome:"Grêmio (Titular)",cat:"brasileirao",sigla:"GRE",cor:"#0284c7",camisa:"COLE_ID_GRE_1",calcao:"COLE_ID_GRE_1C"},
+  {nome:"Internacional (Titular)",cat:"brasileirao",sigla:"INT",cor:"#dc2626",camisa:"COLE_ID_INT_1",calcao:"COLE_ID_INT_1C"},
+  {nome:"Bahia (Titular)",cat:"brasileirao",sigla:"BAH",cor:"#1e40af",camisa:"COLE_ID_BAH_1",calcao:"COLE_ID_BAH_1C"},
+  {nome:"Vitória (Titular)",cat:"brasileirao",sigla:"VIT",cor:"#991b1b",camisa:"COLE_ID_VIT_1",calcao:"COLE_ID_VIT_1C"},
+  {nome:"Athletico-PR (Titular)",cat:"brasileirao",sigla:"CAP",cor:"#b91c1c",camisa:"COLE_ID_CAP_1",calcao:"COLE_ID_CAP_1C"},
+  {nome:"Coritiba (Titular)",cat:"brasileirao",sigla:"CFC",cor:"#166534",camisa:"COLE_ID_CFC_1",calcao:"COLE_ID_CFC_1C"},
+  {nome:"RB Bragantino (Titular)",cat:"brasileirao",sigla:"RBB",cor:"#334155",camisa:"COLE_ID_RBB_1",calcao:"COLE_ID_RBB_1C"},
+  {nome:"Mirassol (Titular)",cat:"brasileirao",sigla:"MIR",cor:"#ca8a04",camisa:"COLE_ID_MIR_1",calcao:"COLE_ID_MIR_1C"},
+  {nome:"Chapecoense (Titular)",cat:"brasileirao",sigla:"CHA",cor:"#15803d",camisa:"COLE_ID_CHA_1",calcao:"COLE_ID_CHA_1C"},
+  {nome:"Remo (Titular)",cat:"brasileirao",sigla:"REM",cor:"#1e3a8a",camisa:"COLE_ID_REM_1",calcao:"COLE_ID_REM_1C"},
+
+  // --- COPA DO MUNDO ---
+  {nome:"Brasil (Titular)",cat:"copa",sigla:"BRA",cor:"#ca8a04",camisa:"COLE_ID_BRA_1",calcao:"COLE_ID_BRA_1C"},
+  {nome:"Brasil (Reserva Azul)",cat:"copa",sigla:"BRA II",cor:"#1d4ed8",camisa:"COLE_ID_BRA_2",calcao:"COLE_ID_BRA_2C"},
+  {nome:"Argentina (Titular)",cat:"copa",sigla:"ARG",cor:"#0284c7",camisa:"COLE_ID_ARG_1",calcao:"COLE_ID_ARG_1C"},
+  {nome:"França (Copa)",cat:"copa",sigla:"FRA",cor:"#1e40af",camisa:"COLE_ID_FRA_C1",calcao:"COLE_ID_FRA_C1C"},
+  {nome:"Espanha (Copa)",cat:"copa",sigla:"ESP",cor:"#b91c1c",camisa:"COLE_ID_ESP_C1",calcao:"COLE_ID_ESP_C1C"},
+  {nome:"Portugal (Copa)",cat:"copa",sigla:"POR",cor:"#991b1b",camisa:"COLE_ID_POR_C1",calcao:"COLE_ID_POR_C1C"},
+  {nome:"Inglaterra (Copa)",cat:"copa",sigla:"ENG",cor:"#334155",camisa:"COLE_ID_ENG_C1",calcao:"COLE_ID_ENG_C1C"},
+  {nome:"Alemanha (Copa)",cat:"copa",sigla:"GER",cor:"#18181b",camisa:"COLE_ID_GER_C1",calcao:"COLE_ID_GER_C1C"},
+  {nome:"Uruguai (Copa)",cat:"copa",sigla:"URU",cor:"#0ea5e9",camisa:"COLE_ID_URU_1",calcao:"COLE_ID_URU_1C"},
+  {nome:"Japão (Copa)",cat:"copa",sigla:"JPN",cor:"#1e3a8a",camisa:"COLE_ID_JPN_1",calcao:"COLE_ID_JPN_1C"},
+
+  // --- EUROCOPA ---
+  {nome:"Alemanha (Euro)",cat:"eurocopa",sigla:"GER",cor:"#18181b",camisa:"COLE_ID_GER_1",calcao:"COLE_ID_GER_1C"},
+  {nome:"Espanha (Euro)",cat:"eurocopa",sigla:"ESP",cor:"#b91c1c",camisa:"COLE_ID_ESP_1",calcao:"COLE_ID_ESP_1C"},
+  {nome:"França (Euro)",cat:"eurocopa",sigla:"FRA",cor:"#1d4ed8",camisa:"COLE_ID_FRA_1",calcao:"COLE_ID_FRA_1C"},
+  {nome:"Portugal (Euro)",cat:"eurocopa",sigla:"POR",cor:"#991b1b",camisa:"COLE_ID_POR_1",calcao:"COLE_ID_POR_1C"},
+  {nome:"Inglaterra (Euro)",cat:"eurocopa",sigla:"ENG",cor:"#334155",camisa:"COLE_ID_ENG_1",calcao:"COLE_ID_ENG_1C"},
+  {nome:"Itália (Euro)",cat:"eurocopa",sigla:"ITA",cor:"#2563eb",camisa:"COLE_ID_ITA_1",calcao:"COLE_ID_ITA_1C"},
+  {nome:"Holanda (Euro)",cat:"eurocopa",sigla:"NED",cor:"#ea580c",camisa:"COLE_ID_NED_1",calcao:"COLE_ID_NED_1C"},
+  {nome:"Bélgica (Euro)",cat:"eurocopa",sigla:"BEL",cor:"#7f1d1d",camisa:"COLE_ID_BEL_1",calcao:"COLE_ID_BEL_1C"},
+  {nome:"Croácia (Euro)",cat:"eurocopa",sigla:"CRO",cor:"#dc2626",camisa:"COLE_ID_CRO_1",calcao:"COLE_ID_CRO_1C"},
+  {nome:"Suíça (Euro)",cat:"eurocopa",sigla:"SUI",cor:"#e11d48",camisa:"COLE_ID_SUI_1",calcao:"COLE_ID_SUI_1C"},
+
+  // --- EUROPEUS & SKILLER ---
   {nome:"Real Madrid Home 26/27",cat:"europeus",sigla:"RMA",cor:"#334155",camisa:"1234567890",calcao:"0987654321"},
-  {nome:"Flamengo Titular 2026",cat:"brasileirao",sigla:"FLA",cor:"#991b1b",camisa:"1122334455",calcao:"5544332211"},
-  {nome:"Brasil Retrô 2002",cat:"selecoes",sigla:"BRA",cor:"#15803d",camisa:"6677889900",calcao:"0099887766"},
   {nome:"Conjunto Skiller All Black",cat:"skiller",sigla:"SKL",cor:"#27272a",camisa:"4455667788",calcao:"8877665544"}
 ];
 
@@ -91,3 +139,4 @@ render();
 </script>
 </body>
 </html>
+
