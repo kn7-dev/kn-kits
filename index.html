@@ -1,193 +1,901 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KN7 KITS</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#09090b;color:#fff;padding-bottom:4rem}
-.wrap{max-width:960px;margin:0 auto;padding:1.5rem 1rem}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding-bottom:1.5rem;border-bottom:1px solid #18181b;margin-bottom:1.5rem}
-.brand h1{font-size:1.6rem;font-weight:900}
-.brand span{color:#ea580c}
-.brand p{color:#71717a;font-size:.82rem}
-.dc-btn{background:#10b98118;border:1px solid #10b981;color:#10b981;padding:.5rem 1rem;border-radius:8px;text-decoration:none;font-size:.82rem;font-weight:700}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1rem}
-.sec-sub{color:#ea580c;font-size:.78rem;font-weight:700;margin-bottom:.2rem}
-.sec-title{font-size:1.5rem;font-weight:800}
-.count{color:#71717a;font-size:.85rem}
-.bar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1.4rem}
-.pill{background:#121215;color:#a1a1aa;border:1px solid #27272a;padding:.45rem 1rem;border-radius:99px;cursor:pointer;font-size:.85rem;font-weight:600}
-.pill.on,.pill:hover{background:#27272a;color:#fff;border-color:#52525b}
-.search{flex:1;min-width:200px;background:#121215;border:1px solid #27272a;color:#fff;padding:.45rem 1rem;border-radius:99px;font-size:.85rem;outline:none}
-.list{display:flex;flex-direction:column;gap:.75rem}
-.row{background:#111114;border:1px solid #222226;border-radius:10px;display:flex;align-items:center;overflow:hidden;min-height:74px;cursor:pointer;transition:border-color .2s}
-.row:hover{border-color:#ea580c}
-.stripe{width:115px;align-self:stretch;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;letter-spacing:1px;text-shadow:0 2px 6px rgba(0,0,0,.85);flex-shrink:0}
-.meta{padding:.7rem 1rem;flex:1;min-width:0}
-.meta h3{font-size:1rem;font-weight:800}
-.meta p{font-size:.78rem;color:#71717a;margin-top:.15rem}
-.acts{display:flex;align-items:center;gap:.45rem;padding:0 1rem;flex-wrap:wrap}
-.star{background:none;border:none;color:#52525b;font-size:1.15rem;cursor:pointer;padding:.2rem}
-.star.fav{color:#eab308}
-.kbtn{background:#18181b;color:#e4e4e7;border:1px solid #3f3f46;padding:.35rem .65rem;border-radius:5px;font-size:.72rem;font-weight:800;cursor:pointer}
-.kbtn:hover{border-color:#ea580c;color:#fff}
-.arrow{color:#ea580c;font-size:.95rem;margin-left:.2rem;font-weight:700}
-.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;align-items:center;justify-content:center;padding:1rem}
-.modal-bg.open{display:flex}
-.modal{background:#121215;border:1px solid #27272a;border-radius:14px;width:100%;max-width:420px;padding:1.25rem;position:relative}
-.m-top{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;padding-right:2rem}
-.m-badge{width:42px;height:42px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;text-shadow:0 1px 4px #000}
-.m-sub{font-size:.75rem;color:#71717a}
-.m-title{font-size:1.25rem;font-weight:800}
-.m-close{position:absolute;top:1rem;right:1rem;background:#1f1f23;border:1px solid #2e2e34;color:#a1a1aa;width:28px;height:28px;border-radius:6px;cursor:pointer;font-weight:700}
-.m-tabs{display:flex;background:#18181b;border-radius:8px;padding:3px;gap:4px;margin-bottom:1rem}
-.m-tab{flex:1;background:none;border:none;color:#a1a1aa;padding:.5rem;border-radius:6px;font-size:.78rem;font-weight:800;cursor:pointer}
-.m-tab.on{background:#ea580c;color:#fff}
-.m-preview{height:125px;border-radius:10px;border:1px solid #27272a;margin-bottom:1rem;position:relative;display:flex;align-items:center;justify-content:center}
-.m-preview span.lbl{position:absolute;top:.6rem;left:.7rem;font-size:.7rem;font-weight:800;background:rgba(0,0,0,.6);padding:.2rem .5rem;border-radius:4px}
-.m-preview strong{font-size:2.1rem;letter-spacing:3px;text-shadow:0 2px 10px rgba(0,0,0,.85)}
-.field-lbl{font-size:.75rem;color:#a1a1aa;margin-bottom:.3rem;display:block}
-.field-row{display:flex;gap:.5rem;margin-bottom:.8rem}
-.field-box{flex:1;background:#09090b;border:1px solid #27272a;padding:.6rem .8rem;border-radius:8px;font-family:monospace;font-size:.88rem;color:#fff}
-.cp-sm{background:#1f1f23;border:1px solid #323238;color:#fff;padding:0 .9rem;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer}
-.cp-sm.ok,.btn-orange.ok{background:#10b981!important;border-color:#10b981!important;color:#000!important}
-.btn-orange{width:100%;background:#ea580c;color:#fff;border:none;padding:.75rem;border-radius:8px;font-weight:800;font-size:.88rem;cursor:pointer;margin-bottom:.55rem}
-.btn-fav{width:100%;background:#18181b;color:#e4e4e7;border:1px solid #27272a;padding:.65rem;border-radius:8px;font-weight:700;font-size:.82rem;cursor:pointer}
-.btn-fav.fav{border-color:#eab308;color:#eab308}
-@media(max-width:600px){.stripe{width:68px;font-size:.82rem}.acts{padding:.5rem}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KN7 KITS — Catálogo Oficial de Uniformes</title>
+  <style>
+    :root {
+      --bg-dark: #060a12;
+      --bg-panel: #0b1221;
+      --bg-card: #0f192e;
+      --bg-card-hover: #14223d;
+      --navy: #17284a;
+      --cyan: #00d4ff;
+      --cyan-dark: #0099cc;
+      --cyan-glow: rgba(0, 212, 255, 0.35);
+      --discord: #5865F2;
+      --discord-hover: #4752C4;
+      --discord-glow: rgba(88, 101, 242, 0.45);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1d325c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(0, 212, 255, 0.14) 0%, transparent 55%),
+        linear-gradient(180deg, #09101f 0%, var(--bg-dark) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .notice-bar {
+      background: linear-gradient(90deg, #0b1830, #112a52, #0b1830);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 8px 15px;
+      font-size: 0.82rem;
+      color: var(--cyan);
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .notice-bar a {
+      color: #ffffff;
+      text-decoration: underline;
+      margin-left: 6px;
+      font-weight: 700;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(6, 10, 18, 0.9);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      height: 50px;
+      width: auto;
+      filter: drop-shadow(0 0 10px var(--cyan-glow));
+    }
+
+    .brand-fallback {
+      display: none;
+      background: linear-gradient(135deg, #17284a, #09101f);
+      border: 2px solid var(--cyan);
+      color: var(--cyan);
+      font-weight: 900;
+      font-size: 1.15rem;
+      padding: 7px 13px;
+      border-radius: 8px;
+      box-shadow: 0 0 12px var(--cyan-glow);
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+
+    .brand-title span {
+      color: var(--cyan);
+      text-shadow: 0 0 12px var(--cyan-glow);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stats-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .stats-pill strong {
+      color: var(--cyan);
+    }
+
+    .discord-btn {
+      background: var(--discord);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 0 12px var(--discord-glow);
+    }
+
+    .discord-btn:hover {
+      background: var(--discord-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px var(--discord-glow);
+    }
+
+    .discord-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .admin-btn {
+      background: var(--bg-card);
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .admin-btn:hover {
+      background: var(--cyan);
+      color: #050911;
+      box-shadow: 0 0 15px var(--cyan-glow);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 20px 22px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero img.hero-logo {
+      width: 125px;
+      height: auto;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 20px var(--cyan-glow));
+    }
+
+    .hero h1 {
+      font-size: 2.1rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span {
+      color: var(--cyan);
+      text-shadow: 0 0 15px var(--cyan-glow);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+    }
+
+    .hero-discord {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #5865F2, #404EED);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 10px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 18px var(--discord-glow);
+      transition: 0.2s;
+    }
+
+    .hero-discord:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px var(--discord-glow);
+    }
+
+    .hero-discord svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+    }
+
+    .controls {
+      max-width: 1260px;
+      width: 100%;
+      margin: 0 auto 25px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      font-size: 1rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .search-box:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 16px var(--cyan-glow);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--bg-panel);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--cyan);
+      color: #050911;
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px var(--cyan-glow);
+    }
+
+    .grid {
+      max-width: 1260px;
+      width: 100%;
+      margin: 0 auto 55px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      transition: 0.25s;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: 0.8;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: var(--cyan);
+      box-shadow: 0 10px 28px rgba(0, 212, 255, 0.16);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(29, 50, 92, 0.7);
+      gap: 10px;
+    }
+
+    .team-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .team-shield {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--navy);
+      border: 1px solid rgba(0, 212, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.8rem;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .team-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badges {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .badge {
+      background: var(--navy);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .variants-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .variant-box {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
+    .variant-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .variant-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .copy-cmd-btn {
+      background: var(--cyan);
+      color: #040810;
+      border: none;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .copy-cmd-btn:hover {
+      background: #ffffff;
+      box-shadow: 0 0 12px var(--cyan-glow);
+    }
+
+    .variant-ids {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mini-copy {
+      flex: 1;
+      background: var(--bg-panel);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-copy:hover {
+      border-color: var(--cyan);
+      color: #ffffff;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 12, 0.88);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--cyan);
+      box-shadow: 0 0 30px var(--cyan-glow);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 520px;
+      padding: 24px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal h2 {
+      color: var(--cyan);
+      margin-bottom: 14px;
+      font-size: 1.25rem;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      color: #fff;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--cyan);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: #050911;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .btn-secondary {
+      background: var(--navy);
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .btn-close {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--cyan);
+      color: #050911;
+      font-weight: 800;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 22px var(--cyan-glow);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: 0.25s;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 22px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 650px) {
+      .stats-pill { display: none; }
+      .hero h1 { font-size: 1.65rem; }
+      .grid { grid-template-columns: 1fr; }
+      .discord-btn span { display: none; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
+
+  <div class="notice-bar">
+    ⚡ KN7 KITS — Copie o comando (:homekit / :awaykit / :gkhomekit) com 1 clique e cole direto no jogo!
+    <a href="https://discord.gg/88NvzRFs8" target="_blank" rel="noopener noreferrer">Pedir Kit no Discord →</a>
+  </div>
+
   <header>
-    <div class="brand"><h1>KN7 <span>KITS</span></h1><p>Catálogo oficial para TCS, MPS e TPS</p></div>
-    <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="dc-btn">Encomendar Kit (Discord)</a>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <img src="logo.png" alt="KN7 KITS" onerror="this.style.display='none'; document.getElementById('fallbackLogo').style.display='block';">
+        <div id="fallbackLogo" class="brand-fallback">KN7</div>
+        <div class="brand-title">KN7 <span>KITS</span></div>
+      </a>
+      <div class="nav-actions">
+        <div class="stats-pill">Times: <strong id="teamCount">0</strong></div>
+        <a href="https://discord.gg/88NvzRFs8" target="_blank" rel="noopener noreferrer" class="discord-btn" title="Entrar no Discord KN7 KITS">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          <span>Discord</span>
+        </a>
+        <button class="admin-btn" onclick="openAdmin()">⚙ Admin</button>
+      </div>
+    </div>
   </header>
-  <div class="sec-head">
-    <div><div class="sec-sub">Catálogo</div><div class="sec-title" id="secTitulo">Todos os kits</div></div>
-    <div class="count" id="contador">0 kits no site</div>
+
+  <section class="hero">
+    <img src="logo.png" alt="Escudo KN7 KITS" class="hero-logo" onerror="this.style.display='none'">
+    <h1>CATÁLOGO <span>KN7 KITS</span></h1>
+    <p>Uniformes atualizados de Clubes e Seleções para TCS, MPS e TPS.</p>
+    <a href="https://discord.gg/88NvzRFs8" target="_blank" rel="noopener noreferrer" class="hero-discord">
+      <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+      Entrar no Servidor Oficial KN7 KITS
+    </a>
+  </section>
+
+  <div class="controls">
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 Pesquisar time ou seleção (ex: Flamengo, Real Madrid, Brasil, França...)" oninput="renderKits()">
+    <div class="filters" id="filterButtons">
+      <button class="filter-btn active" onclick="setCategory('Todos', this)">Todos</button>
+      <button class="filter-btn" onclick="setCategory('Copa do Mundo', this)">Copa do Mundo</button>
+      <button class="filter-btn" onclick="setCategory('Eurocopa', this)">Eurocopa</button>
+      <button class="filter-btn" onclick="setCategory('Brasileirão', this)">Brasileirão</button>
+      <button class="filter-btn" onclick="setCategory('Libertadores', this)">Libertadores</button>
+      <button class="filter-btn" onclick="setCategory('Times Europeus', this)">Times Europeus</button>
+    </div>
   </div>
-  <div class="bar">
-    <button class="pill on" onclick="setCat('Todos',this)">Todos</button>
-    <button class="pill" onclick="setCat('Brasileirão',this)">Brasileirão</button>
-    <button class="pill" onclick="setCat('Libertadores',this)">Libertadores</button>
-    <button class="pill" onclick="setCat('Europeus',this)">Europeus</button>
-    <button class="pill" onclick="setCat('Seleções',this)">Seleções</button>
-    <button class="pill" id="favTab" onclick="setCat('Favoritos',this)">★ Favoritos (0)</button>
-    <input type="text" id="busca" class="search" placeholder="Filtrar time ou seleção...">
+
+  <main class="grid" id="kitsGrid"></main>
+
+  <div class="modal-overlay" id="adminModal">
+    <div class="modal">
+      <h2>⚙ Painel Admin — KN7 KITS</h2>
+      <div class="form-group">
+        <label>Nome do Time ou Seleção</label>
+        <input type="text" id="teamName" placeholder="Ex: Manchester City">
+      </div>
+      <div class="form-group">
+        <label>Competição Principal</label>
+        <select id="teamCategory">
+          <option value="Brasileirão">Brasileirão</option>
+          <option value="Libertadores">Libertadores</option>
+          <option value="Times Europeus">Times Europeus</option>
+          <option value="Copa do Mundo">Copa do Mundo</option>
+          <option value="Eurocopa">Eurocopa</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tipo de Uniforme</label>
+        <select id="kitType">
+          <option value=":homekit">Titular (:homekit)</option>
+          <option value=":awaykit">Reserva (:awaykit)</option>
+          <option value=":gkhomekit">Goleiro Titular (:gkhomekit)</option>
+          <option value=":gkawaykit">Goleiro Reserva (:gkawaykit)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Shirt ID (Camisa)</label>
+        <input type="text" id="shirtId" placeholder="Ex: 135923649521077">
+      </div>
+      <div class="form-group">
+        <label>Pants ID (Calção)</label>
+        <input type="text" id="pantsId" placeholder="Ex: 77310293007738">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="addKit()">+ Salvar Uniforme</button>
+        <button class="btn-close" onclick="closeAdmin()">Fechar</button>
+      </div>
+      <button class="btn-secondary" onclick="exportCode()">📋 Copiar Lista Atualizada (para salvar no GitHub)</button>
+    </div>
   </div>
-  <div class="list" id="lista"></div>
-</div>
-<div class="modal-bg" id="modalBg" onclick="if(event.target===this)fecharModal()">
-  <div class="modal">
-    <button class="m-close" onclick="fecharModal()">✕</button>
-    <div class="m-top"><div class="m-badge" id="mBadge">BRA</div><div><div class="m-sub" id="mSub">Seleções</div><div class="m-title" id="mTitle">Brasil</div></div></div>
-    <div class="m-tabs" id="mTabs"></div>
-    <div class="m-preview" id="mPrev"><span class="lbl" id="mPrevLbl">HOME</span><strong id="mPrevSigla">BRA</strong></div>
-    <label class="field-lbl">Camisa (ID)</label>
-    <div class="field-row"><div class="field-box" id="idCamisa">000</div><button class="cp-sm" onclick="copiarEl('idCamisa',this)">Copiar</button></div>
-    <label class="field-lbl">Short (ID)</label>
-    <div class="field-row"><div class="field-box" id="idShort">000</div><button class="cp-sm" onclick="copiarEl('idShort',this)">Copiar</button></div>
-    <button class="btn-orange" id="btnAll" onclick="copiarComando(this)">Copiar camisa + short</button>
-    <button class="btn-fav" id="btnModalFav" onclick="toggleModalFav()">★ Nos favoritos</button>
-  </div>
-</div><script>
-const kits = [
-  {id:1,nome:"Brasil",cat:"Seleções",sub:"Copa",sigla:"BRA",cor:"linear-gradient(135deg,#eab308 60%,#15803d 60%)",v:{HOME:{c:"74934267892087",s:"79279329682075",cmd:":homekit"},AWAY:{c:"99733525070790",s:"138179536931110",cmd:":awaykit"},GK:{c:"81249034363292",s:"109277985038476",cmd:":gkhomekit"}}},
-  {id:2,nome:"Flamengo",cat:"Brasileirão",sub:"Libertadores",sigla:"FLA",cor:"repeating-linear-gradient(90deg,#991b1b 0 18px,#09090b 18px 36px)",v:{HOME:{c:"106510196020144",s:"91151766440767",cmd:":homekit"},AWAY:{c:"138484823467686",s:"91151766440767",cmd:":awaykit"},GK:{c:"89054658805905",s:"91151766440767",cmd:":gkhomekit"}}},
-  {id:3,nome:"Palmeiras",cat:"Brasileirão",sub:"Libertadores",sigla:"PAL",cor:"linear-gradient(135deg,#14532d 45%,#fff 45% 55%,#15803d 55%)",v:{HOME:{c:"92544014564978",s:"85598996252601",cmd:":homekit"},AWAY:{c:"123099961360358",s:"139905981901336",cmd:":awaykit"}}},
-  {id:4,nome:"Corinthians",cat:"Brasileirão",sub:"Libertadores",sigla:"COR",cor:"repeating-linear-gradient(90deg,#fff 0 18px,#09090b 18px 36px)",v:{HOME:{c:"105261997354583",s:"130171331614466",cmd:":homekit"},AWAY:{c:"106937241813710",s:"130171331614466",cmd:":awaykit"},GK:{c:"18954889219",s:"130171331614466",cmd:":gkhomekit"}}},
-  {id:5,nome:"São Paulo",cat:"Brasileirão",sub:"2026",sigla:"SAO",cor:"linear-gradient(180deg,#fff 35%,#dc2626 35% 50%,#09090b 50% 65%,#fff 65%)",v:{HOME:{c:"133839932992726",s:"75687761101146",cmd:":homekit"},AWAY:{c:"76796354101249",s:"290176716",cmd:":awaykit"},GK:{c:"10238309800",s:"290176756",cmd:":gkhomekit"}}},
-  {id:6,nome:"Santos",cat:"Brasileirão",sub:"2026",sigla:"SAN",cor:"repeating-linear-gradient(90deg,#fff 0 18px,#18181b 18px 36px)",v:{HOME:{c:"121013231396541",s:"130171331614466",cmd:":homekit"},AWAY:{c:"98849524980863",s:"130171331614466",cmd:":awaykit"},GK:{c:"14524737878",s:"130171331614466",cmd:":gkhomekit"}}},
-  {id:7,nome:"Vasco da Gama",cat:"Brasileirão",sub:"2026",sigla:"VAS",cor:"linear-gradient(135deg,#09090b 42%,#fff 42% 58%,#09090b 58%)",v:{HOME:{c:"70599849322593",s:"101247399558529",cmd:":homekit"},AWAY:{c:"105643465113248",s:"113086073868565",cmd:":awaykit"},GK:{c:"106083433231385",s:"138295980773596",cmd:":gkhomekit"}}},
-  {id:8,nome:"Fluminense",cat:"Brasileirão",sub:"Libertadores",sigla:"FLU",cor:"repeating-linear-gradient(90deg,#7f1d1d 0 16px,#15803d 16px 32px)",v:{HOME:{c:"132279139112142",s:"108090153466176",cmd:":homekit"},AWAY:{c:"130833839370509",s:"94318177735262",cmd:":awaykit"},GK:{c:"90650608654335",s:"94318177735262",cmd:":gkhomekit"}}},
-  {id:9,nome:"Botafogo",cat:"Brasileirão",sub:"Libertadores",sigla:"BOT",cor:"repeating-linear-gradient(90deg,#09090b 0 18px,#fff 18px 36px)",v:{HOME:{c:"15957808891",s:"118122626530341",cmd:":homekit"},AWAY:{c:"107813155245290",s:"7920388045670",cmd:":awaykit"},GK:{c:"18933853480",s:"13014023871",cmd:":gkhomekit"}}},
-  {id:10,nome:"Cruzeiro",cat:"Brasileirão",sub:"Libertadores",sigla:"CRU",cor:"#1d4ed8",v:{HOME:{c:"79974546366860",s:"130171331614466",cmd:":homekit"},AWAY:{c:"75651037282984",s:"130171331614466",cmd:":awaykit"},GK:{c:"17488564235",s:"130171331614466",cmd:":gkhomekit"}}},
-  {id:11,nome:"Boca Juniors",cat:"Libertadores",sub:"Argentina",sigla:"BOC",cor:"linear-gradient(180deg,#1e3a8a 35%,#eab308 35% 65%,#1e3a8a 65%)",v:{HOME:{c:"99166230375422",s:"130171331614466",cmd:":homekit"},AWAY:{c:"96885241417550",s:"130171331614466",cmd:":awaykit"},GK:{c:"112563560611884",s:"130171331614466",cmd:":gkhomekit"}}},
-  {id:12,nome:"River Plate",cat:"Libertadores",sub:"Argentina",sigla:"RIV",cor:"linear-gradient(135deg,#fff 42%,#dc2626 42% 58%,#fff 58%)",v:{HOME:{c:"119507327728103",s:"130171331614466",cmd:":homekit"},AWAY:{c:"122554042469662",s:"130171331614466",cmd:":awaykit"},GK:{c:"119864454232324",s:"130171331614466",cmd:":gkhomekit"}}},
-  {id:13,nome:"Estudiantes",cat:"Libertadores",sub:"Argentina",sigla:"EST",cor:"repeating-linear-gradient(90deg,#dc2626 0 16px,#fff 16px 32px)",v:{HOME:{c:"17344231069",s:"130171331614466",cmd:":homekit"},AWAY:{c:"17115704491",s:"130171331614466",cmd:":awaykit"}}},
-  {id:14,nome:"San Lorenzo",cat:"Libertadores",sub:"Argentina",sigla:"SLO",cor:"repeating-linear-gradient(90deg,#1e3a8a 0 16px,#b91c1c 16px 32px)",v:{HOME:{c:"136669393865413",s:"130171331614466",cmd:":homekit"},AWAY:{c:"17344570923",s:"130171331614466",cmd:":awaykit"},GK:{c:"17344579317",s:"130171331614466",cmd:":gkhomekit"}}},
-  {id:15,nome:"Olimpia",cat:"Libertadores",sub:"Paraguai",sigla:"OLI",cor:"linear-gradient(180deg,#fff 35%,#09090b 35% 65%,#fff 65%)",v:{HOME:{c:"117661160054480",s:"130171331614466",cmd:":homekit"},AWAY:{c:"138331623546390",s:"130171331614466",cmd:":awaykit"},GK:{c:"102880292803059",s:"130171331614466",cmd:":gkhomekit"}}},
-  {id:16,nome:"Peñarol",cat:"Libertadores",sub:"Uruguai",sigla:"PEN",cor:"repeating-linear-gradient(90deg,#eab308 0 16px,#09090b 16px 32px)",v:{HOME:{c:"103469739222773",s:"7169106983883",cmd:":homekit"},AWAY:{c:"132003462714911",s:"86466986518249",cmd:":awaykit"},GK:{c:"16061656734",s:"16061665254",cmd:":gkhomekit"}}},
-  {id:17,nome:"Nacional",cat:"Libertadores",sub:"Uruguai",sigla:"NAC",cor:"linear-gradient(135deg,#fff 40%,#1d4ed8 40% 70%,#dc2626 70%)",v:{HOME:{c:"134164169345706",s:"6968768555",cmd:":homekit"},AWAY:{c:"77875009492763",s:"12719043468",cmd:":awaykit"},GK:{c:"130845306904389",s:"12719043468",cmd:":gkhomekit"}}},
-  {id:18,nome:"Barcelona",cat:"Europeus",sub:"La Liga",sigla:"FCB",cor:"repeating-linear-gradient(90deg,#1e3a8a 0 16px,#991b1b 16px 32px)",v:{HOME:{c:"127352755659057",s:"130171331614466",cmd:":homekit"},AWAY:{c:"70401472736884",s:"130171331614466",cmd:":awaykit"},GK:{c:"16233406605",s:"130171331614466",cmd:":gkhomekit"}}}{id:19,nome:"Argentina",cat:"Seleções",sub:"Copa",sigla:"ARG",cor:"repeating-linear-gradient(90deg,#38bdf8 0 18px,#fff 18px 36px)",v:{HOME:{c:"93754888583940",s:"15304384903",cmd:":homekit"},GK:{c:"96039122902374",s:"92105547477749",cmd:":gkhomekit"}}},
-  {id:20,nome:"Alemanha",cat:"Seleções",sub:"Euro / Copa",sigla:"GER",cor:"linear-gradient(180deg,#fff 40%,#09090b 40% 70%,#dc2626 70%)",v:{HOME:{c:"118055132763371",s:"113847578629051",cmd:":homekit"},GK:{c:"10895749127",s:"3624053076",cmd:":gkhomekit"}}},
-  {id:21,nome:"França",cat:"Seleções",sub:"Euro / Copa",sigla:"FRA",cor:"linear-gradient(90deg,#1e3a8a 34%,#fff 34% 66%,#dc2626 66%)",v:{HOME:{c:"115658038830498",s:"92471613630925",cmd:":homekit"},GK:{c:"117029990069613",s:"135387925121674",cmd:":gkhomekit"}}},
-  {id:22,nome:"Portugal",cat:"Seleções",sub:"Euro / Copa",sigla:"POR",cor:"linear-gradient(135deg,#991b1b 55%,#15803d 55%)",v:{HOME:{c:"131615874810773",s:"131668294053875",cmd:":homekit"}}},
-  {id:23,nome:"Inglaterra",cat:"Seleções",sub:"Euro / Copa",sigla:"ENG",cor:"linear-gradient(135deg,#f8fafc 60%,#1e3a8a 60%)",v:{HOME:{c:"102233017670430",s:"130122265450621",cmd:":homekit"},GK:{c:"82324196031036",s:"18974263553",cmd:":gkhomekit"}}},
-  {id:24,nome:"Itália",cat:"Seleções",sub:"Euro / Copa",sigla:"ITA",cor:"#2563eb",v:{HOME:{c:"94234569926698",s:"134525023562813",cmd:":homekit"},GK:{c:"110116771936888",s:"87112516561689",cmd:":gkhomekit"}}},
-  {id:25,nome:"Holanda",cat:"Seleções",sub:"Euro / Copa",sigla:"NED",cor:"#ea580c",v:{HOME:{c:"72755085805969",s:"104469137483686",cmd:":homekit"},GK:{c:"6361297035",s:"9559564877",cmd:":gkhomekit"}}},
-  {id:26,nome:"Bélgica",cat:"Seleções",sub:"Euro / Copa",sigla:"BEL",cor:"linear-gradient(90deg,#09090b 33%,#eab308 33% 66%,#b91c1c 66%)",v:{HOME:{c:"84256240271139",s:"110168563221524",cmd:":homekit"},AWAY:{c:"80632670570648",s:"104620621426486",cmd:":awaykit"},GK:{c:"114986846511804",s:"74333977296648",cmd:":gkhomekit"}}},
-  {id:27,nome:"Colômbia",cat:"Seleções",sub:"Copa",sigla:"COL",cor:"linear-gradient(180deg,#eab308 50%,#1d4ed8 50% 75%,#dc2626 75%)",v:{HOME:{c:"108054937111051",s:"112920957110848",cmd:":homekit"},GK:{c:"5821851250",s:"5821853525",cmd:":gkhomekit"}}},
-  {id:28,nome:"Marrocos",cat:"Seleções",sub:"Copa",sigla:"MAR",cor:"linear-gradient(135deg,#b91c1c 65%,#15803d 65%)",v:{HOME:{c:"130737450354190",s:"121809091143957",cmd:":homekit"},GK:{c:"15898966912",s:"14835052809",cmd:":gkhomekit"}}},
-  {id:29,nome:"Canadá",cat:"Seleções",sub:"Copa",sigla:"CAN",cor:"#dc2626",v:{AWAY:{c:"120490429678987",s:"99428324532982",cmd:":awaykit"},GK:{c:"119466765632415",s:"121584120739620",cmd:":gkawaykit"}}},
-  {id:30,nome:"Suíça",cat:"Seleções",sub:"Euro",sigla:"SUI",cor:"#e11d48",v:{HOME:{c:"110791534770954",s:"98227727292860",cmd:":homekit"},GK:{c:"75671457842654",s:"95178499672572",cmd:":gkhomekit"}}},
-  {id:31,nome:"Romênia",cat:"Seleções",sub:"Euro",sigla:"ROU",cor:"linear-gradient(90deg,#1d4ed8 33%,#eab308 33% 66%,#dc2626 66%)",v:{HOME:{c:"81785861668228",s:"127569499169785",cmd:":homekit"},GK:{c:"77947120685242",s:"139000111357470",cmd:":gkhomekit"}}},
-  {id:32,nome:"Equador",cat:"Seleções",sub:"Copa",sigla:"ECU",cor:"linear-gradient(180deg,#eab308 50%,#1e40af 50% 75%,#b91c1c 75%)",v:{HOME:{c:"114949073073738",s:"85361443646888",cmd:":homekit"},GK:{c:"9066660237",s:"9066722498",cmd:":gkhomekit"}}},
-  {id:33,nome:"Egito",cat:"Seleções",sub:"Copa",sigla:"EGY",cor:"linear-gradient(180deg,#dc2626 40%,#fff 40% 65%,#09090b 65%)",v:{HOME:{c:"114466493572852",s:"99283331911096",cmd:":homekit"},GK:{c:"10320096653",s:"10320111520",cmd:":gkhomekit"}}}
-];
-let favs = JSON.parse(localStorage.getItem('kn7_favs')) || [];
-let cat = 'Todos', kitAtivo = null, abaAtiva = 'HOME';
-function abrirModal(id, aba) {
-  kitAtivo = kits.find(x => x.id === id);
-  const abas = Object.keys(kitAtivo.v);
-  abaAtiva = (aba && kitAtivo.v[aba]) ? aba : abas[0];
-  document.getElementById('mBadge').style.background = kitAtivo.cor;
-  document.getElementById('mBadge').textContent = kitAtivo.sigla;
-  document.getElementById('mSub').textContent = `${kitAtivo.cat} · ${kitAtivo.sub}`;
-  document.getElementById('mTitle').textContent = kitAtivo.nome;
-  document.getElementById('mPrev').style.background = kitAtivo.cor;
-  document.getElementById('mPrevSigla').textContent = kitAtivo.sigla;
-  atualizarModal();
-  document.getElementById('modalBg').classList.add('open');
-}
-function atualizarModal() {
-  const tabs = document.getElementById('mTabs');
-  tabs.innerHTML = '';
-  Object.keys(kitAtivo.v).forEach(k => {
-    const b = document.createElement('button');
-    b.className = 'm-tab' + (k === abaAtiva ? ' on' : '');
-    b.textContent = k;
-    b.onclick = () => { abaAtiva = k; atualizarModal(); };
-    tabs.appendChild(b);
-  });
-  const d = kitAtivo.v[abaAtiva];
-  document.getElementById('mPrevLbl').textContent = abaAtiva;
-  document.getElementById('idCamisa').textContent = d.c;
-  document.getElementById('idShort').textContent = d.s;
-  const isFav = favs.includes(kitAtivo.id);
-  const bf = document.getElementById('btnModalFav');
-  bf.className = 'btn-fav' + (isFav ? ' fav' : '');
-  bf.textContent = isFav ? '★ Nos favoritos' : '☆ Adicionar aos favoritos';
-}
-function fecharModal() { document.getElementById('modalBg').classList.remove('open'); }
-function copiarEl(elId, btn) { navigator.clipboard.writeText(document.getElementById(elId).textContent); btn.textContent = 'Copiado!'; btn.classList.add('ok'); setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('ok'); }, 1200); }
-function copiarComando(btn) { const d = kitAtivo.v[abaAtiva]; navigator.clipboard.writeText(`${d.cmd} ${d.c} ${d.s}`); btn.textContent = 'Comando copiado!'; btn.classList.add('ok'); setTimeout(() => { btn.textContent = 'Copiar camisa + short'; btn.classList.remove('ok'); }, 1400); }
-function toggleModalFav() { toggleFav(kitAtivo.id); atualizarModal(); }
-function toggleFav(id, ev) { if (ev) ev.stopPropagation(); favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id]; localStorage.setItem('kn7_favs', JSON.stringify(favs)); render(); }
-function setCat(c, el) { cat = c; document.getElementById('secTitulo').textContent = c === 'Todos' ? 'Todos os kits' : c; document.querySelectorAll('.pill').forEach(p => p.classList.remove('on')); el.classList.add('on'); render(); }
-function render() {
-  const q = document.getElementById('busca').value.toLowerCase();
-  document.getElementById('contador').textContent = kits.length + " kits no site";
-  document.getElementById('favTab').textContent = `★ Favoritos (${favs.length})`;
-  const lista = document.getElementById('lista');
-  lista.innerHTML = '';
-  kits.filter(k => (cat==='Todos'?true:(cat==='Favoritos'?favs.includes(k.id):(k.cat===cat||(cat==='Libertadores'&&k.sub.includes('Libertadores'))))) && k.nome.toLowerCase().includes(q)).forEach(k => {
-    const isFav = favs.includes(k.id);
-    const btns = Object.keys(k.v).map(a => `<button class="kbtn" onclick="event.stopPropagation();abrirModal(${k.id},'${a}')">${a}</button>`).join('');
-    const row = document.createElement('div');
-    row.className = 'row';
-    row.onclick = () => abrirModal(k.id);
-    row.innerHTML = `<div class="stripe" style="background:${k.cor}">${k.sigla}</div><div class="meta"><h3>${k.nome}</h3><p>${k.cat} · ${k.sub}</p></div><div class="acts"><button class="star ${isFav?'fav':''}" onclick="toggleFav(${k.id},event)">★</button>${btns}<span class="arrow">→</span></div>`;
-    lista.appendChild(row);
-  });
-}
-document.getElementById('busca').oninput = render;
-render();
-</script>
+
+  <div class="toast" id="toast">Copiado!</div>
+
+  <footer>
+    <div>KN7 KITS &copy; 2026 — Catálogo oficial de uniformes.</div>
+    <div>Quer pedir algum kit novo? <a href="https://discord.gg/88NvzRFs8" target="_blank" rel="noopener noreferrer">Entre no nosso Discord</a></div>
+  </footer>
+
+  <script>
+    const defaultTeams = [
+      {name:"Flamengo",categories:["Brasileirão","Libertadores"],kits:[{cmd:":homekit",label:"Titular",shirt:"106510196020144",pants:"91151766440767"},{cmd:":awaykit",label:"Reserva",shirt:"138484823467686",pants:"91151766440767"},{cmd:":gkhomekit",label:"Goleiro 1",shirt:"89054658805905",pants:"91151766440767"},{cmd:":gkawaykit",label:"Goleiro 2",shirt:"91151766440767",pants:"91151766440767"}]},
+      {name:"Palmeiras",categories:["Brasileirão","Libertadores"],kits:[{cmd:":homekit",label:"Titular",shirt:"92544014564978",pants:"85598996252601"},{cmd:":awaykit",label:"Reserva",shirt:"123099961360358",pants:"139905981901336"},{cmd:":gkhomekit",label:"Goleiro",shirt:"6365358272",pants:"130171331614466"}]},
+      {name:"Corinthians",categories:["Brasileirão","Libertadores"],kits:[{cmd:":homekit",label:"Titular",shirt:"105261997354583",pants:"130171331614466"},{cmd:":awaykit",label:"Reserva",shirt:"106937241813710",pants:"130171331614466"},{cmd:":gkhomekit",label:"Goleiro",shirt:"18954889219",pants:"130171331614466"}]},
+      {name:"São Paulo",categories:["Brasileirão"],kits:[{cmd:":homekit",label:"Titular",shirt:"133839932992726",pants:"75687761101146"},{cmd:":awaykit",label:"Reserva",shirt:"76796354101249",pants:"290176716"},{cmd:":gkhomekit",label:"Goleiro",shirt:"10238309800",pants:"290176756"}]},
+      {name:"Santos",categories:["Brasileirão"],kits:[{cmd:":homekit",label:"Titular",shirt:"121013231396541",pants:"130171331614466"},{cmd:":awaykit",label:"Reserva",shirt:"98849524980863",pants:"130171331614466"},{cmd:":gkhomekit",label:"Goleiro",shirt:"14524737878",pants:"130171331614466"}]},
+      {name:"Vasco da Gama",categories:["Brasileirão"],kits:[{cmd:":homekit",label:"Titular",shirt:"70599849322593",pants:"101247399558529"},{cmd:":awaykit",label:"Reserva",shirt:"105643465113248",pants:"113086073868565"},{cmd:":gkhomekit",label:"Goleiro",shirt:"106083433231385",pants:"138295980773596"}]},
+      {name:"Fluminense",categories:["Brasileirão","Libertadores"],kits:[{cmd:":homekit",label:"Titular",shirt:"132279139112142",pants:"108090153466176"},{cmd:":awaykit",label:"Reserva",shirt:"130833839370509",pants:"94318177735262"},{cmd:":gkhomekit",label:"Goleiro",shirt:"90650608654335",pants:"94318177735262"}]},
+      {name:"Botafogo",categories:["Brasileirão","Libertadores"],kits:[{cmd:":homekit",label:"Titular",shirt:"15957808891",pants:"118122626530341"},{cmd:":awaykit",label:"Reserva",shirt:"107813155245290",pants:"7920388045670"},{cmd:":gkhomekit",label:"Goleiro",shirt:"18933853480",pants:"13014023871"}]},
+      {name:"Cruzeiro",categories:["Brasileirão","Libertadores"],kits:[{cmd:":homekit",label:"Titular",shirt:"79974546366860",pants:"130171331614466"},{cmd:":awaykit",label:"Reserva",shirt:"75651037282984",pants:"130171331614466"},{cmd:":gkhomekit",label:"Goleiro",shirt:"17488564235",pants:"130171331614466"}]},
+      {name:"Boca Juniors",categories:["Libertadores"],kits:[{cmd:":homekit",label:"Titular",shirt:"99166230375422",pants:"130171331614466"},{cmd:":awaykit",label:"Reserva",shirt:"96885241417550",pants:"130171331614466"},{cmd:":gkhomekit",label:"Goleiro",shirt:"112563560611884",pants:"130171331614466"}]},
+      {name:"River Plate",categories:["Libertadores"],kits:[{cmd:":homekit",label:"Titular",shirt:"119507327728103",pants:"130171331614466"},{cmd:":awaykit",label:"Reserva",shirt:"122554042469662",pants:"130171331614466"},{cmd:":gkhomekit",label:"Goleiro",shirt:"119864454232324",pants:"130171331614466"}]},
+      {name:"Estudiantes",categories:["Libertadores"],kits:[{cmd:":homekit",label:"Titular",shirt:"17344231069",pants:"130171331614466"},{cmd:":awaykit",label:"Reserva",shirt:"17115704491",pants:"130171331614466"}]},
+      {name:"San Lorenzo",categories:["Libertadores"],kits:[{cmd:":homekit",label:"Titular",shirt:"136669393865413",pants:"130171331614466"},{cmd:":awaykit",label:"Reserva",shirt:"17344570923",pants:"130171331614466"},{cmd:":gkhomekit",label:"Goleiro",shirt:"17344579317",pants:"130171331614466"}]},
+      {name:"Olimpia",categories:["Libertadores"],kits:[{cmd:":homekit",label:"Titular",shirt:"117661160054480",pants:"130171331614466"},{cmd:":awaykit",label:"Reserva",shirt:"138331623546390",pants:"130171331614466"},{cmd:":gkhomekit",label:"Goleiro",shirt:"102880292803059",pants:"130171331614466"}]},
+      {name:"Peñarol",categories:["Libertadores"],kits:[{cmd:":homekit",label:"Titular",shirt:"103469739222773",pants:"7169106983883"},{cmd:":awaykit",label:"Reserva",shirt:"132003462714911",pants:"86466986518249"},{cmd:":gkhomekit",label:"Goleiro",shirt:"16061656734",pants:"16061665254"}]},
+      {name:"Nacional",categories:["Libertadores"],kits:[{cmd:":homekit",label:"Titular",shirt:"134164169345706",pants:"6968768555"},{cmd:":awaykit",label:"Reserva",shirt:"77875009492763",pants:"12719043468"},{cmd:":gkhomekit",label:"Goleiro",shirt:"130845306904389",pants:"12719043468"}]},
+      {name:"LDU Quito",categories:["Libertadores"],kits:[{cmd:":homekit",label:"Titular",shirt:"12579181942",pants:"130171331614466"},{cmd:":awaykit",label:"Reserva",shirt:"114663601635578",pants:"130171331614466"},{cmd:":gkhomekit",label:"Goleiro",shirt:"12579180307",pants:"130171331614466"}]},
+      {name:"Colo-Colo",categories:["Libertadores"],kits:[{cmd:":homekit",label:"Titular",shirt:"18700260957",pants:"130171331614466"},{cmd:":awaykit",label:"Reserva",shirt:"16315769772",pants:"130171331614466"},{cmd:":gkhomekit",label:"Goleiro",shirt:"79731328870209",pants:"130171331614466"}]},
+      {name:"Atlético Nacional",categories:["Libertadores"],kits:[{cmd:":homekit",label:"Titular",shirt:"114115127258595",pants:"130171331614466"},{cmd:":awaykit",label:"Reserva",shirt:"76910847080101",pants:"130171331614466"},{cmd:":gkhomekit",label:"Goleiro",shirt:"18603841711",pants:"130171331614466"}]},
+      {name:"Real Madrid",categories:["Times Europeus"],kits:[{cmd:":homekit",label:"Titular",shirt:"124483592653335",pants:"79772618854504"},{cmd:":awaykit",label:"Reserva",shirt:"140162929614130",pants:"139466234700192"},{cmd:":gkhomekit",label:"Goleiro",shirt:"17756260812",pants:"81467977875945"}]},
+      {name:"Barcelona",categories:["Times Europeus"],kits:[{cmd:":homekit",label:"Titular",shirt:"127352755659057",pants:"130171331614466"},{cmd:":awaykit",label:"Reserva",shirt:"70401472736884",pants:"130171331614466"},{cmd:":gkhomekit",label:"Goleiro",shirt:"16233406605",pants:"130171331614466"}]},
+      {name:"Brasil",categories:["Copa do Mundo"],kits:[{cmd:":homekit",label:"Titular",shirt:"74934267892087",pants:"79279329682075"},{cmd:":awaykit",label:"Reserva",shirt:"99733525070790",pants:"138179536931110"},{cmd:":gkhomekit",label:"Goleiro",shirt:"81249034363292",pants:"109277985038476"}]},
+      {name:"Argentina",categories:["Copa do Mundo"],kits:[{cmd:":homekit",label:"Titular",shirt:"93754888583940",pants:"15304384903"},{cmd:":gkhomekit",label:"Goleiro",shirt:"96039122902374",pants:"92105547477749"}]},
+      {name:"Alemanha",categories:["Copa do Mundo","Eurocopa"],kits:[{cmd:":homekit",label:"Titular",shirt:"118055132763371",pants:"113847578629051"},{cmd:":gkhomekit",label:"Goleiro",shirt:"10895749127",pants:"3624053076"}]},
+      {name:"França",categories:["Copa do Mundo","Eurocopa"],kits:[{cmd:":homekit",label:"Titular",shirt:"115658038830498",pants:"92471613630925"},{cmd:":gkhomekit",label:"Goleiro",shirt:"117029990069613",pants:"135387925121674"}]},
+      {name:"Portugal",categories:["Copa do Mundo","Eurocopa"],kits:[{cmd:":homekit",label:"Titular",shirt:"131615874810773",pants:"131668294053875"}]},
+      {name:"Inglaterra",categories:["Copa do Mundo","Eurocopa"],kits:[{cmd:":homekit",label:"Titular",shirt:"102233017670430",pants:"130122265450621"},{cmd:":gkhomekit",label:"Goleiro",shirt:"82324196031036",pants:"18974263553"}]},
+      {name:"Itália",categories:["Copa do Mundo","Eurocopa"],kits:[{cmd:":homekit",label:"Titular",shirt:"94234569926698",pants:"134525023562813"},{cmd:":gkhomekit",label:"Goleiro",shirt:"110116771936888",pants:"87112516561689"}]},
+      {name:"Holanda",categories:["Copa do Mundo","Eurocopa"],kits:[{cmd:":homekit",label:"Titular",shirt:"72755085805969",pants:"104469137483686"},{cmd:":gkhomekit",label:"Goleiro",shirt:"6361297035",pants:"9559564877"}]},
+      {name:"Bélgica",categories:["Copa do Mundo","Eurocopa"],kits:[{cmd:":homekit",label:"Titular",shirt:"84256240271139",pants:"110168563221524"},{cmd:":awaykit",label:"Reserva",shirt:"80632670570648",pants:"104620621426486"},{cmd:":gkhomekit",label:"Goleiro",shirt:"114986846511804",pants:"74333977296648"}]},
+      {name:"Colômbia",categories:["Copa do Mundo"],kits:[{cmd:":homekit",label:"Titular",shirt:"108054937111051",pants:"112920957110848"},{cmd:":gkhomekit",label:"Goleiro",shirt:"5821851250",pants:"5821853525"}]},
+      {name:"Marrocos",categories:["Copa do Mundo"],kits:[{cmd:":homekit",label:"Titular",shirt:"130737450354190",pants:"121809091143957"},{cmd:":gkhomekit",label:"Goleiro",shirt:"15898966912",pants:"14835052809"}]},
+      {name:"Canadá",categories:["Copa do Mundo"],kits:[{cmd:":awaykit",label:"Reserva",shirt:"120490429678987",pants:"99428324532982"},{cmd:":gkawaykit",label:"Goleiro 2",shirt:"119466765632415",pants:"121584120739620"}]},
+      {name:"Suíça",categories:["Copa do Mundo","Eurocopa"],kits:[{cmd:":homekit",label:"Titular",shirt:"110791534770954",pants:"98227727292860"},{cmd:":gkhomekit",label:"Goleiro",shirt:"75671457842654",pants:"95178499672572"}]},
+      {name:"Romênia",categories:["Eurocopa"],kits:[{cmd:":homekit",label:"Titular",shirt:"81785861668228",pants:"127569499169785"},{cmd:":gkhomekit",label:"Goleiro",shirt:"77947120685242",pants:"139000111357470"}]},
+      {name:"Equador",categories:["Copa do Mundo"],kits:[{cmd:":homekit",label:"Titular",shirt:"114949073073738",pants:"85361443646888"},{cmd:":gkhomekit",label:"Goleiro",shirt:"9066660237",pants:"9066722498"}]},
+      {name:"Egito",categories:["Copa do Mundo"],kits:[{cmd:":homekit",label:"Titular",shirt:"114466493572852",pants:"99283331911096"},{cmd:":gkhomekit",label:"Goleiro",shirt:"10320096653",pants:"10320111520"}]}
+    ];
+
+    let teamsData = JSON.parse(localStorage.getItem('kn7_teams_v3')) || defaultTeams;
+    let currentCategory = 'Todos';
+
+    function getInitials(name) {
+      return name.split(' ').map(w => w[0]).join('').substring(0, 3).toUpperCase();
+    }
+
+    function renderKits() {
+      const grid = document.getElementById('kitsGrid');
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      grid.innerHTML = '';
+
+      const filtered = teamsData.filter(t => {
+        const matchesCat = currentCategory === 'Todos' || t.categories.includes(currentCategory);
+        const matchesSearch = t.name.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      document.getElementById('teamCount').textContent = filtered.length;
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty-state">Nenhum time encontrado com esse filtro.</div>';
+        return;
+      }
+
+      filtered.forEach(team => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const badgesHtml = team.categories.map(c => `<span class="badge">${c}</span>`).join('');
+
+        const variantsHtml = team.kits.map(k => {
+          const fullCmd = `${k.cmd} ${k.shirt} ${k.pants}`;
+          return `
+            <div class="variant-box">
+              <div class="variant-top">
+                <span class="variant-label">${k.label} (${k.cmd})</span>
+                <button class="copy-cmd-btn" onclick="copyText('${fullCmd}', 'Comando ${k.cmd} de ${team.name}')">Copiar Comando</button>
+              </div>
+              <div class="variant-ids">
+                <button class="mini-copy" onclick="copyText('${k.shirt}', 'Shirt ID')" title="Copiar Shirt ID">Camisa: ${k.shirt}</button>
+                <button class="mini-copy" onclick="copyText('${k.pants}', 'Pants ID')" title="Copiar Pants ID">Calção: ${k.pants}</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="card-header">
+            <div class="team-info">
+              <div class="team-shield">${getInitials(team.name)}</div>
+              <div class="team-name">${team.name}</div>
+            </div>
+            <div class="badges">${badgesHtml}</div>
+          </div>
+          <div class="variants-list">${variantsHtml}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderKits();
+    }
+
+    function copyText(text, label) {
+      navigator.clipboard.writeText(text).then(() => showToast(`${label} copiado!`));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function openAdmin() {
+      const p = prompt("Digite a senha do Admin:");
+      if (p === "kn7admin") {
+        document.getElementById('adminModal').style.display = 'flex';
+      } else if (p !== null) {
+        alert("Senha incorreta!");
+      }
+    }
+
+    function closeAdmin() {
+      document.getElementById('adminModal').style.display = 'none';
+    }
+
+    function addKit() {
+      const name = document.getElementById('teamName').value.trim();
+      const cat = document.getElementById('teamCategory').value;
+      const cmd = document.getElementById('kitType').value;
+      const shirt = document.getElementById('shirtId').value.trim();
+      const pants = document.getElementById('pantsId').value.trim();
+
+      if (!name || !shirt || !pants) {
+        alert("Preencha o nome do time, Shirt ID e Pants ID!");
+        return;
+      }
+
+      const labelsMap = {
+        ":homekit": "Titular",
+        ":awaykit": "Reserva",
+        ":gkhomekit": "Goleiro 1",
+        ":gkawaykit": "Goleiro 2"
+      };
+
+      const existing = teamsData.find(t => t.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.kits.push({ cmd, label: labelsMap[cmd], shirt, pants });
+        if (!existing.categories.includes(cat)) existing.categories.push(cat);
+      } else {
+        teamsData.unshift({
+          name,
+          categories: [cat],
+          kits: [{ cmd, label: labelsMap[cmd], shirt, pants }]
+        });
+      }
+
+      localStorage.setItem('kn7_teams_v3', JSON.stringify(teamsData));
+      renderKits();
+      document.getElementById('shirtId').value = '';
+      document.getElementById('pantsId').value = '';
+      showToast(`Uniforme adicionado para ${name}!`);
+    }
+
+    function exportCode() {
+      const formatted = `const defaultTeams = ${JSON.stringify(teamsData, null, 2)};`;
+      navigator.clipboard.writeText(formatted).then(() => {
+        alert("Lista atualizada copiada! Substitua o 'const defaultTeams = [...]' no index.html do GitHub.");
+      });
+    }
+
+    renderKits();
+  </script>
 </body>
-</html> 
-
-
+</html>
