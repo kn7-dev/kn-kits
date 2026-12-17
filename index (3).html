@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KN7 KITS — Catálogo Oficial de Uniformes</title>
+<style>
+  :root {
+    --bg: #050a14;
+    --surface: #0b1426;
+    --surface-hover: #101d36;
+    --border: #17284a;
+    --cyan: #00e5ff;
+    --cyan-glow: rgba(0, 229, 255, 0.25);
+    --discord: #5865F2;
+    --text: #e8f1ff;
+    --muted: #8297b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+  .top-banner { background: linear-gradient(90deg, #091833, #0d274d, #091833); border-bottom: 1px solid var(--border); text-align: center; padding: 8px 16px; font-size: 13px; color: var(--text); }
+  .top-banner a { color: var(--cyan); font-weight: 700; text-decoration: none; margin-left: 6px; }
+  .top-banner a:hover { text-decoration: underline; }
+  header { background: rgba(11, 20, 38, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; border: 1px solid var(--cyan); box-shadow: 0 0 12px var(--cyan-glow); }
+  .brand-title { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; color: #fff; }
+  .brand-title span { color: var(--cyan); }
+  .header-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .counter-badge { background: var(--surface-hover); border: 1px solid var(--border); padding: 6px 14px; border-radius: 999px; font-size: 13px; color: var(--muted); }
+  .counter-badge strong { color: var(--cyan); }
+  .btn { border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; transition: 0.2s; }
+  .btn-discord { background: var(--discord); color: #fff; }
+  .btn-discord:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-admin { background: var(--surface-hover); color: var(--text); border: 1px solid var(--border); }
+  .btn-admin:hover { border-color: var(--cyan); color: var(--cyan); }
+  .hero { text-align: center; padding: 36px 20px 24px; background: radial-gradient(circle at top, rgba(0,229,255,0.12), transparent 60%); }
+  .hero img { width: 84px; height: 84px; border-radius: 18px; border: 2px solid var(--cyan); box-shadow: 0 0 24px var(--cyan-glow); margin-bottom: 14px; }
+  .hero h1 { font-size: 30px; font-weight: 900; letter-spacing: 1px; margin-bottom: 8px; }
+  .hero p { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+  .controls { max-width: 1200px; width: 100%; margin: 0 auto 24px; padding: 0 20px; display: flex; flex-direction: column; gap: 14px; }
+  .search-box { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; color: #fff; font-size: 15px; outline: none; transition: 0.2s; }
+  .search-box:focus { border-color: var(--cyan); box-shadow: 0 0 12px var(--cyan-glow); }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+  .tab:hover { color: #fff; border-color: var(--cyan); }
+  .tab.active { background: var(--cyan); color: #040914; border-color: var(--cyan); }
+  .grid { max-width: 1200px; width: 100%; margin: 0 auto 48px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; transition: 0.2s; }
+  .card:hover { border-color: var(--cyan); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+  .card-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .team-name { font-size: 18px; font-weight: 800; color: #fff; }
+  .league-tag { font-size: 11px; font-weight: 700; background: rgba(0,229,255,0.12); color: var(--cyan); padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(0,229,255,0.3); }
+  .kit-row { background: #070e1c; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .kit-info { display: flex; flex-direction: column; gap: 3px; overflow: hidden; }
+  .kit-label { font-size: 11px; font-weight: 700; color: var(--cyan); text-transform: uppercase; }
+  .kit-cmd { font-family: 'Consolas', 'Courier New', monospace; font-size: 12px; color: #d5e4ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .copy-btn { background: var(--surface-hover); border: 1px solid var(--border); color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; transition: 0.15s; }
+  .copy-btn:hover { background: var(--cyan); color: #040914; border-color: var(--cyan); }
+  .copy-btn.copied { background: #10b981; border-color: #10b981; color: #fff; }
+  .admin-panel { display: none; max-width: 720px; width: calc(100% - 40px); margin: 0 auto 28px; background: var(--surface); border: 1px solid var(--cyan); border-radius: 14px; padding: 20px; }
+  .admin-panel.open { display: block; }
+  .admin-panel h2 { font-size: 18px; margin-bottom: 14px; color: var(--cyan); }
+  .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .admin-grid input, .admin-grid select { width: 100%; background: #070e1c; border: 1px solid var(--border); color: #fff; padding: 10px; border-radius: 8px; font-size: 13px; }
+  .admin-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-primary { background: var(--cyan); color: #040914; }
+  footer { margin-top: auto; background: var(--surface); border-top: 1px solid var(--border); text-align: center; padding: 18px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--cyan); text-decoration: none; font-weight: 700; }
+  @media (max-width: 600px) { .admin-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="top-banner">
+  ⚡ KN7 KITS — Não achou o uniforme do seu time? <a href="https://discord.gg/88NvzRFs8" target="_blank">Peça no nosso Discord →</a>
+</div>
+
+<header>
+  <div class="brand">
+    <img src="logo.png" alt="KN7 KITS" onerror="this.style.display='none'">
+    <div class="brand-title">KN7 <span>KITS</span></div>
+  </div>
+  <div class="header-actions">
+    <div class="counter-badge">Times: <strong id="teamCount">0</strong></div>
+    <a href="https://discord.gg/88NvzRFs8" target="_blank" class="btn btn-discord">Discord</a>
+    <button class="btn btn-admin" onclick="toggleAdmin()">⚙ Admin</button>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="logo.png" alt="Escudo KN7 KITS" onerror="this.style.display='none'">
+  <h1>CATÁLOGO KN7 KITS</h1>
+  <p>Uniformes atualizados de Clubes e Seleções para TCS, MPS e TPS.</p>
+  <a href="https://discord.gg/88NvzRFs8" target="_blank" class="btn btn-discord">Entrar no Servidor Oficial KN7 KITS</a>
+</section>
+
+<div class="admin-panel" id="adminPanel">
+  <h2>⚙ Painel Admin — KN7 KITS</h2>
+  <div class="admin-grid">
+    <input type="text" id="admName" placeholder="Nome do Time ou Seleção">
+    <select id="admLeague">
+      <option value="Brasileirão">Brasileirão</option>
+      <option value="Libertadores">Libertadores</option>
+      <option value="Times Europeus">Times Europeus</option>
+      <option value="Copa do Mundo">Copa do Mundo</option>
+      <option value="Eurocopa">Eurocopa</option>
+    </select>
+    <select id="admType">
+      <option value="homekit">Titular (:homekit)</option>
+      <option value="awaykit">Reserva (:awaykit)</option>
+      <option value="alternative1">Alternativo (:alternative1)</option>
+      <option value="gkhomekit">Goleiro Titular (:gkhomekit)</option>
+      <option value="gkawaykit">Goleiro Reserva (:gkawaykit)</option>
+    </select>
+    <input type="text" id="admShirt" placeholder="Shirt ID (Camisa)">
+    <input type="text" id="admPants" placeholder="Pants ID (Calção)">
+  </div>
+  <div class="admin-actions">
+    <button class="btn btn-primary" onclick="addKit()">+ Salvar Uniforme</button>
+    <button class="btn btn-admin" onclick="exportData()">📋 Copiar Lista Atualizada (para salvar no GitHub)</button>
+    <button class="btn btn-admin" onclick="toggleAdmin()">Fechar</button>
+  </div>
+</div>
+
+<div class="controls">
+  <input type="text" class="search-box" id="searchInput" placeholder="Buscar time ou seleção (ex: Real Madrid, Grêmio, Japão, Chelsea...)" oninput="renderTeams()">
+  <div class="tabs" id="tabsContainer">
+    <button class="tab active" onclick="setLeague('Todos', this)">Todos</button>
+    <button class="tab" onclick="setLeague('Copa do Mundo', this)">Copa do Mundo</button>
+    <button class="tab" onclick="setLeague('Eurocopa', this)">Eurocopa</button>
+    <button class="tab" onclick="setLeague('Brasileirão', this)">Brasileirão</button>
+    <button class="tab" onclick="setLeague('Libertadores', this)">Libertadores</button>
+    <button class="tab" onclick="setLeague('Times Europeus', this)">Times Europeus</button>
+  </div>
+</div>
+
+<main class="grid" id="teamsGrid"></main>
+
+<footer>
+  KN7 KITS © 2026 — Catálogo oficial de uniformes. • <a href="https://discord.gg/88NvzRFs8" target="_blank">Servidor do Discord</a>
+</footer>
+
+<script>
+const defaultTeams = [
+  {
+    "name": "Real Madrid",
+    "league": "Times Europeus",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "124483592653335",
+        "pants": "79772618854504"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "140162929614130",
+        "pants": "139466234700192"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "17756260812",
+        "pants": "81467977875945"
+      }
+    ]
+  },
+  {
+    "name": "Bayern de Munique",
+    "league": "Times Europeus",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "108465484831546",
+        "pants": "82527745920901"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "79220998753518",
+        "pants": "122644586516246"
+      },
+      {
+        "type": "gkawaykit",
+        "label": "Goleiro Reserva (:gkawaykit)",
+        "shirt": "89912826903944",
+        "pants": "100967074756417"
+      }
+    ]
+  },
+  {
+    "name": "Atlético de Madrid",
+    "league": "Times Europeus",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "112409125770777",
+        "pants": "18531136336"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "18952673544",
+        "pants": "15618859203"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "79541693961908",
+        "pants": "18443549145"
+      }
+    ]
+  },
+  {
+    "name": "PSG",
+    "league": "Times Europeus",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "82263925569714",
+        "pants": "105799842537256"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "17573967649",
+        "pants": "11808339127"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "108409577091440",
+        "pants": "91504085278671"
+      },
+      {
+        "type": "gkawaykit",
+        "label": "Goleiro Reserva (:gkawaykit)",
+        "shirt": "86702216381685",
+        "pants": "137707236485895"
+      }
+    ]
+  },
+  {
+    "name": "Napoli",
+    "league": "Times Europeus",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "18166596513",
+        "pants": "102153969727825"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "105205897845082",
+        "pants": "125572359819055"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "97035999377770",
+        "pants": "12719043468"
+      },
+      {
+        "type": "gkawaykit",
+        "label": "Goleiro Reserva (:gkawaykit)",
+        "shirt": "96589448297997",
+        "pants": "134993139974040"
+      }
+    ]
+  },
+  {
+    "name": "Roma",
+    "league": "Times Europeus",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "90669270137924",
+        "pants": "12719043468"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "98157584018625",
+        "pants": "95302814924652"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "102030281576043",
+        "pants": "12719043468"
+      },
+      {
+        "type": "gkawaykit",
+        "label": "Goleiro Reserva (:gkawaykit)",
+        "shirt": "108448633286457",
+        "pants": "12719043468"
+      }
+    ]
+  },
+  {
+    "name": "Fiorentina",
+    "league": "Times Europeus",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "131413695660492",
+        "pants": "115493159678503"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "14658820267",
+        "pants": "115493159678503"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "118204470359658",
+        "pants": "115493159678503"
+      },
+      {
+        "type": "gkawaykit",
+        "label": "Goleiro Reserva (:gkawaykit)",
+        "shirt": "13267148203",
+        "pants": "115493159678503"
+      }
+    ]
+  },
+  {
+    "name": "Inter de Milão",
+    "league": "Times Europeus",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "112714808558821",
+        "pants": "115539723895631"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "134846145937794",
+        "pants": "91247253527104"
+      }
+    ]
+  },
+  {
+    "name": "Chelsea",
+    "league": "Times Europeus",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "88160102864561",
+        "pants": "71443642131586"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "17643595520",
+        "pants": "135426639703960"
+      },
+      {
+        "type": "alternative1",
+        "label": "Alternativo (:alternative1)",
+        "shirt": "18538188744",
+        "pants": "70444055467505"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "18509232103",
+        "pants": "90121124416808"
+      }
+    ]
+  },
+  {
+    "name": "Manchester City",
+    "league": "Times Europeus",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "94982790446492",
+        "pants": "108407134710565"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "85713385864248",
+        "pants": "119468925113831"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "106735643436050",
+        "pants": "94598182385204"
+      }
+    ]
+  },
+  {
+    "name": "Arsenal",
+    "league": "Times Europeus",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "123207978830153",
+        "pants": "137604894790177"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "133182517299660",
+        "pants": "129036201592548"
+      },
+      {
+        "type": "alternative1",
+        "label": "Alternativo (:alternative1)",
+        "shirt": "101688980283122",
+        "pants": "104145425966912"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "114915755746684",
+        "pants": "114583988333215"
+      }
+    ]
+  },
+  {
+    "name": "Liverpool",
+    "league": "Times Europeus",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "91798363363095",
+        "pants": "102452038656226"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "91744507138615",
+        "pants": "129795027284357"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "108551947716467",
+        "pants": "118116074971511"
+      },
+      {
+        "type": "gkawaykit",
+        "label": "Goleiro Reserva (:gkawaykit)",
+        "shirt": "17208609300",
+        "pants": "17208625063"
+      }
+    ]
+  },
+  {
+    "name": "Manchester United",
+    "league": "Times Europeus",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "103572065156338",
+        "pants": "121513994120596"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "134251740752044",
+        "pants": "94156947690916"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "73319394518365",
+        "pants": "109649829689516"
+      }
+    ]
+  },
+  {
+    "name": "Tottenham",
+    "league": "Times Europeus",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "138133519701587",
+        "pants": "131613280839228"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "71334669323038",
+        "pants": "138729855788855"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "128394601847740",
+        "pants": "135938180957750"
+      }
+    ]
+  },
+  {
+    "name": "Milan",
+    "league": "Times Europeus",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "77688974771009",
+        "pants": "109430582594064"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "17242114530",
+        "pants": "109430582594064"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "17588468057",
+        "pants": "17588469315"
+      }
+    ]
+  },
+  {
+    "name": "Juventus",
+    "league": "Times Europeus",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "93076951092332",
+        "pants": "121402646475776"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "124526944365965",
+        "pants": "132108354095837"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "124609451161203",
+        "pants": "102547805729709"
+      }
+    ]
+  },
+  {
+    "name": "Borussia Dortmund",
+    "league": "Times Europeus",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "455629104",
+        "pants": "7322526269"
+      }
+    ]
+  },
+  {
+    "name": "Grêmio",
+    "league": "Brasileirão",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "82424767087668",
+        "pants": "135426639703960"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "80231016625644",
+        "pants": "135426639703960"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "126474023189457",
+        "pants": "135426639703960"
+      },
+      {
+        "type": "gkawaykit",
+        "label": "Goleiro Reserva (:gkawaykit)",
+        "shirt": "111781439301515",
+        "pants": "135426639703960"
+      }
+    ]
+  },
+  {
+    "name": "Athletico-PR",
+    "league": "Brasileirão",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "129889660197295",
+        "pants": "12719043468"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "83907390453456",
+        "pants": "12719043468"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "130991540476378",
+        "pants": "12719043468"
+      }
+    ]
+  },
+  {
+    "name": "Paysandu",
+    "league": "Brasileirão",
+    "kits": [
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "99058347271493",
+        "pants": "115493159678503"
+      }
+    ]
+  },
+  {
+    "name": "Bahia",
+    "league": "Brasileirão",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "16278893752",
+        "pants": "81543607172941"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "137955901017345",
+        "pants": "137955901017345"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "101281300972694",
+        "pants": "91321960147976"
+      }
+    ]
+  },
+  {
+    "name": "Atlético-MG",
+    "league": "Brasileirão",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "73246213356636",
+        "pants": "124565349677440"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "100437325708013",
+        "pants": "127230563520514"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "8255513072",
+        "pants": "8233776462"
+      },
+      {
+        "type": "gkawaykit",
+        "label": "Goleiro Reserva (:gkawaykit)",
+        "shirt": "5897476047",
+        "pants": "7423347900"
+      }
+    ]
+  },
+  {
+    "name": "Chapecoense",
+    "league": "Brasileirão",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "128907705353858",
+        "pants": "574995171"
+      }
+    ]
+  },
+  {
+    "name": "Coritiba",
+    "league": "Brasileirão",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "6088791262",
+        "pants": "7322526269"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "114189624337404",
+        "pants": "6258254934"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "125972211186054",
+        "pants": "7322526269"
+      }
+    ]
+  },
+  {
+    "name": "Internacional",
+    "league": "Brasileirão",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "97353740872372",
+        "pants": "110803680760047"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "117667321707381",
+        "pants": "123657225510451"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "79715253057636",
+        "pants": "93609244997938"
+      }
+    ]
+  },
+  {
+    "name": "Remo",
+    "league": "Brasileirão",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "74088769583848",
+        "pants": "7322526269"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "124506545206112",
+        "pants": "7322526269"
+      }
+    ]
+  },
+  {
+    "name": "Mirassol",
+    "league": "Brasileirão",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "103250948917746",
+        "pants": "7322526269"
+      }
+    ]
+  },
+  {
+    "name": "Vitória",
+    "league": "Brasileirão",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "99595669998858",
+        "pants": "79197035682956"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "8276063410",
+        "pants": "6258254934"
+      }
+    ]
+  },
+  {
+    "name": "Red Bull Bragantino",
+    "league": "Brasileirão",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "11413092770",
+        "pants": "13776596066"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "11624999524",
+        "pants": "12719043468"
+      }
+    ]
+  },
+  {
+    "name": "Estudiantes (Alt)",
+    "league": "Libertadores",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "140585598902091",
+        "pants": "4979959426"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "80138643630932",
+        "pants": "4979959426"
+      }
+    ]
+  },
+  {
+    "name": "Bolívar",
+    "league": "Libertadores",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "93479651384947",
+        "pants": "112686120071718"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "126927075777181",
+        "pants": "125741246592539"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "73217674817970",
+        "pants": "10330220210"
+      }
+    ]
+  },
+  {
+    "name": "Independiente del Valle",
+    "league": "Libertadores",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "16109497162",
+        "pants": "10330220210"
+      }
+    ]
+  },
+  {
+    "name": "Cerro Porteño",
+    "league": "Libertadores",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "16764764998",
+        "pants": "12466556044"
+      }
+    ]
+  },
+  {
+    "name": "Japão",
+    "league": "Copa do Mundo",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "133846374186975",
+        "pants": "94687556702706"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "84559514409219",
+        "pants": "116026514644021"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "116026702811111",
+        "pants": "138507356422349"
+      },
+      {
+        "type": "gkawaykit",
+        "label": "Goleiro Reserva (:gkawaykit)",
+        "shirt": "96292885239892",
+        "pants": "140047665414325"
+      }
+    ]
+  },
+  {
+    "name": "Noruega",
+    "league": "Eurocopa",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "99744450887232",
+        "pants": "106677991191776"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "76677722939743",
+        "pants": "82985427270750"
+      },
+      {
+        "type": "gkawaykit",
+        "label": "Goleiro Reserva (:gkawaykit)",
+        "shirt": "73599694026680",
+        "pants": "94640703140433"
+      }
+    ]
+  },
+  {
+    "name": "Colômbia",
+    "league": "Copa do Mundo",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "108054937111051",
+        "pants": "112920957110848"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "76102375987953",
+        "pants": "140364008816767"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "88605454334277",
+        "pants": "115493159678503"
+      },
+      {
+        "type": "gkawaykit",
+        "label": "Goleiro Reserva (:gkawaykit)",
+        "shirt": "116012700053073",
+        "pants": "115493159678503"
+      }
+    ]
+  },
+  {
+    "name": "Espanha",
+    "league": "Eurocopa",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "110791534770954",
+        "pants": "103775042320503"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "90526064242335",
+        "pants": "125188204840024"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "75671457842654",
+        "pants": "95178499672572"
+      }
+    ]
+  },
+  {
+    "name": "Portugal",
+    "league": "Eurocopa",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "94664957426948",
+        "pants": "89185286549085"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "136412727964266",
+        "pants": "90691234041020"
+      },
+      {
+        "type": "alternative1",
+        "label": "Alternativo (:alternative1)",
+        "shirt": "131615874810773",
+        "pants": "103435212403072"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "106542908507955",
+        "pants": "74317586199531"
+      }
+    ]
+  },
+  {
+    "name": "Uruguai",
+    "league": "Copa do Mundo",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "134093000837269",
+        "pants": "76711273610603"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "123708401781337",
+        "pants": "83044821751540"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "114000361779566",
+        "pants": "116358760622857"
+      }
+    ]
+  },
+  {
+    "name": "Estados Unidos",
+    "league": "Copa do Mundo",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "86520323878163",
+        "pants": "87098418254529"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "18656013354",
+        "pants": "134490648453843"
+      }
+    ]
+  },
+  {
+    "name": "México",
+    "league": "Copa do Mundo",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "127910867716502",
+        "pants": "138994879686945"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "111565095618486",
+        "pants": "138994879686945"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "16859340385",
+        "pants": "16859341716"
+      }
+    ]
+  },
+  {
+    "name": "Senegal",
+    "league": "Copa do Mundo",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "136337364000807",
+        "pants": "74240439721662"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "78089304469453",
+        "pants": "74240439721662"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "121454956425013",
+        "pants": "102106446491068"
+      }
+    ]
+  },
+  {
+    "name": "Coreia do Sul",
+    "league": "Copa do Mundo",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "111423184477114",
+        "pants": "103975508949227"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "135265243738144",
+        "pants": "103975508949227"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "70452185231119",
+        "pants": "76934072835261"
+      }
+    ]
+  },
+  {
+    "name": "Austrália",
+    "league": "Copa do Mundo",
+    "kits": [
+      {
+        "type": "homekit",
+        "label": "Titular (:homekit)",
+        "shirt": "97341813287880",
+        "pants": "81635597567146"
+      },
+      {
+        "type": "awaykit",
+        "label": "Reserva (:awaykit)",
+        "shirt": "82950101820383",
+        "pants": "73179882395861"
+      },
+      {
+        "type": "gkhomekit",
+        "label": "Goleiro Titular (:gkhomekit)",
+        "shirt": "9066660237",
+        "pants": "10330220210"
+      }
+    ]
+  }
+];
+
+let teams = JSON.parse(localStorage.getItem('kn7_kits_v44')) || defaultTeams;
+let currentLeague = 'Todos';
+
+function setLeague(league, btn) {
+  currentLeague = league;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderTeams();
+}
+
+function copyCmd(text, btn) {
+  navigator.clipboard.writeText(text);
+  const old = btn.textContent;
+  btn.textContent = 'Copiado!';
+  btn.classList.add('copied');
+  setTimeout(() => {
+    btn.textContent = old;
+    btn.classList.remove('copied');
+  }, 1400);
+}
+
+function renderTeams() {
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+  const grid = document.getElementById('teamsGrid');
+  grid.innerHTML = '';
+
+  const filtered = teams.filter(t => {
+    const matchLeague = currentLeague === 'Todos' || t.league === currentLeague;
+    const matchQuery = t.name.toLowerCase().includes(query) || t.league.toLowerCase().includes(query);
+    return matchLeague && matchQuery;
+  });
+
+  document.getElementById('teamCount').textContent = filtered.length;
+
+  filtered.forEach(team => {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    let kitsHtml = '';
+    team.kits.forEach(kit => {
+      const cmd = `:${kit.type} ${kit.shirt} ${kit.pants}`;
+      kitsHtml += `
+        <div class="kit-row">
+          <div class="kit-info">
+            <span class="kit-label">${kit.label}</span>
+            <span class="kit-cmd">${cmd}</span>
+          </div>
+          <button class="copy-btn" onclick="copyCmd('${cmd}', this)">Copiar</button>
+        </div>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="card-header">
+        <span class="team-name">${team.name}</span>
+        <span class="league-tag">${team.league}</span>
+      </div>
+      ${kitsHtml}
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function toggleAdmin() {
+  const panel = document.getElementById('adminPanel');
+  if (!panel.classList.contains('open')) {
+    const pass = prompt('Digite a senha de Admin do KN7 KITS:');
+    if (pass !== 'kn7admin') {
+      if (pass !== null) alert('Senha incorreta.');
+      return;
+    }
+  }
+  panel.classList.toggle('open');
+}
+
+function addKit() {
+  const name = document.getElementById('admName').value.trim();
+  const league = document.getElementById('admLeague').value;
+  const type = document.getElementById('admType').value;
+  const shirt = document.getElementById('admShirt').value.trim();
+  const pants = document.getElementById('admPants').value.trim();
+  if (!name || !shirt || !pants) return alert('Preencha todos os campos!');
+
+  const labels = {
+    homekit: 'Titular (:homekit)',
+    awaykit: 'Reserva (:awaykit)',
+    alternative1: 'Alternativo (:alternative1)',
+    gkhomekit: 'Goleiro Titular (:gkhomekit)',
+    gkawaykit: 'Goleiro Reserva (:gkawaykit)'
+  };
+
+  let existing = teams.find(t => t.name.toLowerCase() === name.toLowerCase());
+  if (existing) {
+    existing.kits.push({ type, label: labels[type], shirt, pants });
+  } else {
+    teams.unshift({ name, league, kits: [{ type, label: labels[type], shirt, pants }] });
+  }
+
+  localStorage.setItem('kn7_kits_v44', JSON.stringify(teams));
+  renderTeams();
+  document.getElementById('admShirt').value = '';
+  document.getElementById('admPants').value = '';
+  alert('Uniforme salvo!');
+}
+
+function exportData() {
+  navigator.clipboard.writeText('const defaultTeams = ' + JSON.stringify(teams, null, 2) + ';');
+  alert('Lista atualizada copiada para a área de transferência!');
+}
+
+renderTeams();
+</script>
+</body>
+</html>
