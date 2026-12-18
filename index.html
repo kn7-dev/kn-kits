@@ -262,7 +262,7 @@
       if (logoCache[teamName]) { imgEl.src = logoCache[teamName]; return; }
       const q = encodeURIComponent(nameMap[teamName] || teamName);
        const path = '/api/v1/json/3/searchteams.php?t=';
-      const api = 'https://thesportsdb.com' + path + q;
+      const api = 'https://www.thesportsdb.com' + path + q;
       try {
         const res = await fetch(api);
         const data = await res.json();
