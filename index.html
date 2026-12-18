@@ -254,59 +254,40 @@
       return name.split(' ').map(w => w[0]).join('').substring(0, 3).toUpperCase();
     }
 
-     
-
-
-
-   async function fetchTeamLogo(teamName, imgEl) {
-      if (logoCache[teamName]) { imgEl.src = logoCache[teamName]; return; }
-      const q = encodeURIComponent((nameMap[teamName] || teamName) + ' football');
-      const host = 'https://en.' + 'wikipedia.org';
-      const endpoint = '/w/api.php?action=query&generator=search&gsrsearch=';
-      const params = q + '&gsrlimit=1&prop=pageimages&pithumbsize=150&format=json&origin=*';
-      try {
-        const res = await fetch(host + endpoint + params);
-        const data = await res.json();
-        const pages = data?.query?.pages;
-        const firstPage = pages ? Object.values(pages)[0] : null;
-        const thumb = firstPage?.thumbnail?.source;
-        if (thumb) {
-          logoCache[teamName] = thumb;
-          localStorage.setItem('kn7_logos_cache', JSON.stringify(logoCache));
-          imgEl.src = thumb;
-        }
-      } catch (e) {}
-    }
-    const nameMap = {
-      "Athletico-PR": "Athletico Paranaense", "Atlético-MG": "Atletico Mineiro",
-      "Red Bull Bragantino": "RB Bragantino", "Atlético de Madrid": "Atletico Madrid",
-      "Bayern de Munique": "Bayern Munich", "Inter de Milão": "Inter Milan",
-      "Brasil": "Brazil", "Alemanha": "Germany", "França": "France",
-      "Espanha": "Spain", "Inglaterra": "England", "Itália": "Italy",
-      "Holanda": "Netherlands", "Bélgica": "Belgium", "Noruega": "Norway",
-      "Colômbia": "Colombia", "Uruguai": "Uruguay", "Estados Unidos": "United States",
-      "México": "Mexico", "Canadá": "Canada", "Japão": "Japan",
-      "Coreia do Sul": "South Korea", "Austrália": "Australia", "Marrocos": "Morocco",
-      "Egito": "Egypt", "Equador": "Ecuador", "Suíça": "Switzerland", "Romênia": "Romania"
+    const espnClubs = {
+      "Flamengo": 819, "Palmeiras": 2029, "Corinthians": 874, "São Paulo": 2026, "Santos": 2674,
+      "Vasco da Gama": 3454, "Fluminense": 3445, "Botafogo": 6086, "Cruzeiro": 2022, "Grêmio": 6273,
+      "Athletico-PR": 3458, "Paysandu": 6275, "Bahia": 9967, "Atlético-MG": 7632, "Internacional": 1936,
+      "Red Bull Bragantino": 6079, "Vitória": 3457, "Coritiba": 3456, "Chapecoense": 9318, "Remo": 4936, "Mirassol": 9169,
+      "Boca Juniors": 5, "River Plate": 16, "Estudiantes": 8, "San Lorenzo": 18, "Olimpia": 2864,
+      "Peñarol": 2868, "Nacional": 2867, "LDU Quito": 2659, "Colo-Colo": 2656, "Atlético Nacional": 2654,
+      "Bolívar": 2655, "Independiente del Valle": 17562, "Cerro Porteño": 2862,
+      "Real Madrid": 86, "Barcelona": 83, "Atlético de Madrid": 1068, "Bayern de Munique": 132,
+      "PSG": 160, "Chelsea": 363, "Inter de Milão": 110, "Napoli": 114, "Roma": 104,
+      "Fiorentina": 109, "Manchester City": 382, "Arsenal": 359, "Liverpool": 364,
+      "Manchester United": 360, "Tottenham": 367, "Milan": 103, "Juventus": 111, "Borussia Dortmund": 124
     };
 
-    const logoCache = JSON.parse(localStorage.getItem('kn7_logos_cache') || '{}');
+    const espnCountries = {
+      "Brasil": "bra", "Argentina": "arg", "Alemanha": "ger", "França": "fra", "Portugal": "por",
+      "Espanha": "esp", "Inglaterra": "eng", "Itália": "ita", "Holanda": "ned", "Bélgica": "bel",
+      "Noruega": "nor", "Colômbia": "col", "Uruguai": "uru", "Estados Unidos": "usa", "México": "mex",
+      "Canadá": "can", "Japão": "jpn", "Coreia do Sul": "kor", "Austrália": "aus", "Marrocos": "mar",
+      "Senegal": "sen", "Egito": "egy", "Equador": "ecu", "Suíça": "sui", "Romênia": "rou"
+    };
 
-    async function fetchTeamLogo(teamName, imgEl) {
-      if (logoCache[teamName]) { imgEl.src = logoCache[teamName]; return; }
-      const q = encodeURIComponent(nameMap[teamName] || teamName);
-      const api = 'https://thesportsdb.com' + q;
-      try {
-        const res = await fetch(api);
-        const data = await res.json();
-        const badge = data?.teams?.[0]?.strBadge;
-        if (badge) {
-          logoCache[teamName] = badge + '/tiny';
-          localStorage.setItem('kn7_logos_cache', JSON.stringify(logoCache));
-          imgEl.src = logoCache[teamName];
-        }
-      } catch (e) {}
-    }
+    function fetchTeamLogo(teamName, imgEl) {
+      const base = 'https://a.' + 'espncdn.com' + '/i/teamlogos/';
+      if (espnClubs[teamName]) {
+        imgEl.src = base + 'soccer/500/' + espnClubs[teamName] + '.png';
+      } else if (espnCountries[teamName]) {
+        imgEl.src = base + 'countries/500/' + espnCountries[teamName] + '.png';
+      }
+    }  
+
+
+
+
     function renderKits() {
   
       const grid = document.getElementById('kitsGrid');
