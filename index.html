@@ -258,19 +258,22 @@
 
 
 
-    async function fetchTeamLogo(teamName, imgEl) {
+   async function fetchTeamLogo(teamName, imgEl) {
       if (logoCache[teamName]) { imgEl.src = logoCache[teamName]; return; }
-      const q = encodeURIComponent(nameMap[teamName] || teamName);
-       const path = '/api/v1/json/3/searchteams.php?t=';
-      const api = 'https://www.thesportsdb.com' + path + q;
+      const q = encodeURIComponent((nameMap[teamName] || teamName) + ' football');
+      const host = 'https://en.' + 'wikipedia.org';
+      const endpoint = '/w/api.php?action=query&generator=search&gsrsearch=';
+      const params = q + '&gsrlimit=1&prop=pageimages&pithumbsize=150&format=json&origin=*';
       try {
-        const res = await fetch(api);
+        const res = await fetch(host + endpoint + params);
         const data = await res.json();
-        const badge = data?.teams?.[0]?.strBadge;
-        if (badge) {
-          logoCache[teamName] = badge + '/tiny';
+        const pages = data?.query?.pages;
+        const firstPage = pages ? Object.values(pages)[0] : null;
+        const thumb = firstPage?.thumbnail?.source;
+        if (thumb) {
+          logoCache[teamName] = thumb;
           localStorage.setItem('kn7_logos_cache', JSON.stringify(logoCache));
-          imgEl.src = logoCache[teamName];
+          imgEl.src = thumb;
         }
       } catch (e) {}
     }
