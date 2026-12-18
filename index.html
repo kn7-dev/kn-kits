@@ -254,7 +254,58 @@
       return name.split(' ').map(w => w[0]).join('').substring(0, 3).toUpperCase();
     }
 
+     
+
+
+
+    async function fetchTeamLogo(teamName, imgEl) {
+      if (logoCache[teamName]) { imgEl.src = logoCache[teamName]; return; }
+      const q = encodeURIComponent(nameMap[teamName] || teamName);
+       const path = '/api/v1/json/3/searchteams.php?t=';
+      const api = 'https://thesportsdb.com' + path + q;
+      try {
+        const res = await fetch(api);
+        const data = await res.json();
+        const badge = data?.teams?.[0]?.strBadge;
+        if (badge) {
+          logoCache[teamName] = badge + '/tiny';
+          localStorage.setItem('kn7_logos_cache', JSON.stringify(logoCache));
+          imgEl.src = logoCache[teamName];
+        }
+      } catch (e) {}
+    }
+    const nameMap = {
+      "Athletico-PR": "Athletico Paranaense", "Atlético-MG": "Atletico Mineiro",
+      "Red Bull Bragantino": "RB Bragantino", "Atlético de Madrid": "Atletico Madrid",
+      "Bayern de Munique": "Bayern Munich", "Inter de Milão": "Inter Milan",
+      "Brasil": "Brazil", "Alemanha": "Germany", "França": "France",
+      "Espanha": "Spain", "Inglaterra": "England", "Itália": "Italy",
+      "Holanda": "Netherlands", "Bélgica": "Belgium", "Noruega": "Norway",
+      "Colômbia": "Colombia", "Uruguai": "Uruguay", "Estados Unidos": "United States",
+      "México": "Mexico", "Canadá": "Canada", "Japão": "Japan",
+      "Coreia do Sul": "South Korea", "Austrália": "Australia", "Marrocos": "Morocco",
+      "Egito": "Egypt", "Equador": "Ecuador", "Suíça": "Switzerland", "Romênia": "Romania"
+    };
+
+    const logoCache = JSON.parse(localStorage.getItem('kn7_logos_cache') || '{}');
+
+    async function fetchTeamLogo(teamName, imgEl) {
+      if (logoCache[teamName]) { imgEl.src = logoCache[teamName]; return; }
+      const q = encodeURIComponent(nameMap[teamName] || teamName);
+      const api = 'https://thesportsdb.com' + q;
+      try {
+        const res = await fetch(api);
+        const data = await res.json();
+        const badge = data?.teams?.[0]?.strBadge;
+        if (badge) {
+          logoCache[teamName] = badge + '/tiny';
+          localStorage.setItem('kn7_logos_cache', JSON.stringify(logoCache));
+          imgEl.src = logoCache[teamName];
+        }
+      } catch (e) {}
+    }
     function renderKits() {
+  
       const grid = document.getElementById('kitsGrid');
       const query = document.getElementById('searchInput').value.toLowerCase().trim();
       grid.innerHTML = '';
@@ -277,7 +328,8 @@
         card.className = 'team-card';
         card.onclick = () => openTeam(idx);
         const badgesHtml = team.categories.map(c => `<span class="badge">${c}</span>`).join('');
-        card.innerHTML = `<div class="team-shield" style="margin-bottom:10px;width:48px;height:48px;font-size:1rem;">${getInitials(team.name)}</div><div class="team-name" style="margin-bottom:8px;">${team.name}</div><div class="badges">${badgesHtml}</div>`;
+         card.innerHTML = `<img class="team-logo-img" alt="${team.name}" style="width:54px;height:54px;object-fit:contain;margin-bottom:10px;display:none;" onload="this.style.display='block';this.nextElementSibling.style.display='none';"><div class="team-shield" style="margin-bottom:10px;width:48px;height:48px;font-size:1rem;">${getInitials(team.name)}</div><div class="team-name" style="margin-bottom:8px;">${team.name}</div><div class="badges">${badgesHtml}</div>`;
+        fetchTeamLogo(team.name, card.querySelector('.team-logo-img'));
         grid.appendChild(card);
       });
     }
