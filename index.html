@@ -277,15 +277,32 @@
       "Senegal": "sen", "Egito": "egy", "Equador": "ecu", "Suíça": "sui", "Romênia": "rou"
     };
 
-    function fetchTeamLogo(teamName, imgEl) {
-      const base = 'https://a.' + 'espncdn.com' + '/i/teamlogos/';
-      if (espnClubs[teamName]) {
-        imgEl.src = base + 'soccer/500/' + espnClubs[teamName] + '.png';
-      } else if (espnCountries[teamName]) {
-        imgEl.src = base + 'countries/500/' + espnCountries[teamName] + '.png';
-      }
-    }  
+const customLogos = {
+  "Sport": "22/2/sport-club-do-recife-2008-logo-png_seeklogo-220162.png",
+  "Santa Cruz": "12/2/santa-cruz-logo-png_seeklogo-122407.png",
+  "Paysandu": "32/2/paysandu-sport-club-logo-png_seeklogo-324541.png",
+  "Fortaleza": "5/2/fortaleza-esporte-clube-de-fortaleza-ce-logo-png_seeklogo-56830.png",
+  "Olimpia": "3/2/club-olimpia-logo-png_seeklogo-32151.png",
+  "Peñarol": "2/2/c-a-penarol-logo-png_seeklogo-24214.png",
+  "Nacional": "29/2/nacional-logo-png_seeklogo-290423.png",
+  "LDU Quito": "33/2/liga-deportiva-universitaria-de-quito-logo-png_seeklogo-337975.png",
+  "Colo-Colo": "3/2/club-social-y-deportivo-colo-colo-logo-png_seeklogo-32215.png",
+  "Atlético Nacional": "3/2/club-atletico-nacional-logo-png_seeklogo-31758.png",
+  "Bolívar": "19/2/bolivar-logo-png_seeklogo-196664.png",
+  "Cerro Porteño": "3/2/club-cerro-porteno-logo-png_seeklogo-31883.png"
+};
 
+function fetchTeamLogo(teamName, imgEl) {
+  const base = 'https://a.' + 'espncdn.com' + '/i/teamlogos/';
+  const seek = 'https://images.' + 'seeklogo.com' + '/logo-png/';
+  if (customLogos[teamName]) {
+    imgEl.src = seek + customLogos[teamName];
+  } else if (espnClubs[teamName]) {
+    imgEl.src = base + 'soccer/500/' + espnClubs[teamName] + '.png';
+  } else if (espnCountries[teamName]) {
+    imgEl.src = base + 'countries/500/' + espnCountries[teamName] + '.png';
+  }
+}
 
 
 
